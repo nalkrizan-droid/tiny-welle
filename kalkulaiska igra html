@@ -1,0 +1,1233 @@
+
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathX Ultimate</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg:#080b16;
+    --panel:#111a2e;
+    --blue:#6688ff;
+    --purple:#a36cff;
+    --green:#41e5a0;
+    --red:#ff647f;
+    --text:#f4f6ff;
+    --muted:#8794b1;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+    min-height:100vh;
+    background:
+        radial-gradient(ellipse at 10% 10%,#30468c44,transparent 40%),
+        radial-gradient(ellipse at 90% 90%,#8d3cba33,transparent 40%),
+        var(--bg);
+    color:var(--text);
+    font-family:Inter,Arial,sans-serif;
+    padding:25px;
+    display:flex;
+    justify-content:center;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+
+.app {width:100%;max-width:1050px}
+
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:35px;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-icon {
+    width:48px;height:48px;
+    display:grid;place-items:center;
+    border-radius:15px;
+    background:linear-gradient(135deg,var(--blue),var(--purple));
+    font-size:26px;
+    font-weight:900;
+}
+
+.logo h2 {font-size:24px;font-weight:900}
+.logo h2 span {color:#91a9ff}
+
+.header-right {display:flex;gap:10px;align-items:center}
+
+.header-btn {
+    background:#18243b;
+    border:1px solid #2b3a59;
+    color:white;
+    padding:10px 13px;
+    border-radius:11px;
+}
+
+.badge {
+    padding:9px 13px;
+    border-radius:30px;
+    background:#25345a;
+    color:#aabaff;
+    font-size:11px;
+    font-weight:800;
+}
+
+.screen {display:none;animation:appear .35s ease}
+.screen.active {display:block}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(12px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.hero {text-align:center;margin-bottom:32px}
+
+.tag {
+    display:inline-block;
+    background:#25345a;
+    color:#a9bbff;
+    padding:9px 16px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.hero h1 {
+    font-size:clamp(43px,8vw,75px);
+    line-height:1.04;
+    font-weight:900;
+    letter-spacing:-4px;
+}
+
+.gradient {
+    background:linear-gradient(90deg,#7094ff,#bf83ff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.hero p {
+    color:var(--muted);
+    margin-top:17px;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.section-title {
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#b9c5df;
+    margin-bottom:14px;
+}
+
+.cards {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:13px;
+}
+
+.card {
+    background:linear-gradient(145deg,#192741,#111a2d);
+    border:1px solid #2b3a59;
+    border-radius:17px;
+    padding:20px 15px;
+    text-align:left;
+    color:white;
+    transition:.2s;
+}
+
+.card:hover {transform:translateY(-4px);border-color:#8199ff}
+
+.card.selected {
+    border:2px solid #829aff;
+    background:linear-gradient(145deg,#263a66,#17243f);
+    box-shadow:0 0 25px #6688ff22;
+}
+
+.card-icon {font-size:30px;margin-bottom:14px}
+.card h3 {font-size:14px;margin-bottom:8px}
+.card p {font-size:11px;color:var(--muted)}
+
+.grade-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:12px;
+}
+
+.grade-card {
+    position:relative;
+    border:1px solid #2b3a59;
+    background:linear-gradient(145deg,#192741,#111a2d);
+    color:white;
+    border-radius:15px;
+    padding:17px 12px;
+    text-align:left;
+    transition:.2s;
+}
+
+.grade-card:hover {
+    transform:translateY(-3px);
+    border-color:#8199ff;
+}
+
+.grade-card.selected {
+    border:2px solid #829aff;
+    background:linear-gradient(145deg,#263a66,#17243f);
+    box-shadow:0 0 20px #6688ff22;
+}
+
+.grade-number {
+    font-size:25px;
+    font-weight:900;
+    color:#a4b5ff;
+    margin-bottom:7px;
+}
+
+.grade-name {font-size:13px;font-weight:800}
+.grade-level {font-size:10px;color:var(--muted);margin-top:5px}
+
+.grade-card.selected::after {
+    content:"✓";
+    position:absolute;
+    top:12px;
+    right:13px;
+    color:#a9bbff;
+    font-weight:900;
+}
+
+.best-box {
+    margin-top:24px;
+    padding:17px 20px;
+    border:1px solid #3c3b66;
+    background:linear-gradient(100deg,#1d2850,#2a1c49);
+    border-radius:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.best-box span {color:#b7c3e8;font-size:12px;font-weight:700}
+.best-box strong {color:#ffd47d;font-size:23px}
+
+.primary {
+    width:100%;
+    max-width:430px;
+    display:block;
+    margin:25px auto 0;
+    padding:17px;
+    border:0;
+    border-radius:13px;
+    background:linear-gradient(100deg,#527cff,#a064f5);
+    color:white;
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:1px;
+    box-shadow:0 8px 30px #6688ff44;
+    transition:.2s;
+}
+
+.primary:hover {transform:translateY(-3px);filter:brightness(1.12)}
+.primary:disabled {opacity:.5;cursor:not-allowed}
+
+.footer {
+    color:#69748e;
+    font-size:11px;
+    text-align:center;
+    margin-top:35px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+/* GAME */
+
+.game-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+}
+
+.secondary {
+    background:#19253b;
+    color:#c6d0e8;
+    border:1px solid #30405f;
+    padding:11px 15px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:800;
+}
+
+.game-label {
+    color:#a8b9ff;
+    background:#26365b;
+    padding:10px 15px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:800;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:17px;
+}
+
+.stat {
+    background:#141f34;
+    border:1px solid #2a3956;
+    border-radius:14px;
+    padding:16px;
+}
+
+.stat small {
+    color:var(--muted);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.stat strong {
+    display:block;
+    font-size:26px;
+    margin-top:8px;
+}
+
+.points {color:#9db0ff}
+.timer {color:#ffd27b}
+.streak {color:#ffad6e}
+.lives {color:#ff7892;letter-spacing:2px;font-size:19px!important}
+
+.timer-bar {
+    height:7px;
+    border-radius:20px;
+    background:#283550;
+    overflow:hidden;
+    margin-bottom:22px;
+}
+
+.timer-progress {
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg,#6b91ff,#bd7cff);
+    transition:width .3s linear;
+}
+
+.question-box {
+    text-align:center;
+    padding:43px 15px;
+    border-radius:22px;
+    background:
+        radial-gradient(circle at 50% 0%,#465eb844,transparent 65%),
+        linear-gradient(145deg,#1b2943,#111a2c);
+    border:1px solid #34466b;
+}
+
+.question-label {
+    font-size:11px;
+    color:#a2b1d1;
+    letter-spacing:2px;
+    font-weight:800;
+    margin-bottom:25px;
+}
+
+.question {
+    font-size:clamp(40px,8vw,75px);
+    font-weight:900;
+    letter-spacing:-3px;
+    overflow-wrap:anywhere;
+}
+
+.question span {color:#8ca5ff}
+
+.answer-area {max-width:450px;margin:25px auto}
+
+.answer-area input {
+    width:100%;
+    padding:19px;
+    background:#0c1425;
+    color:white;
+    border:2px solid #344263;
+    border-radius:13px;
+    outline:none;
+    text-align:center;
+    font-size:25px;
+    font-weight:800;
+}
+
+.answer-area input:focus {
+    border-color:#819aff;
+    box-shadow:0 0 20px #6688ff33;
+}
+
+.feedback {
+    min-height:32px;
+    text-align:center;
+    margin-top:16px;
+    font-size:13px;
+    font-weight:800;
+}
+
+.correct {color:var(--green)}
+.wrong {color:var(--red)}
+
+/* PAUSE / END */
+
+.pause-box,.end-box {
+    text-align:center;
+    background:linear-gradient(145deg,#1b2943,#111a2c);
+    border:1px solid #34466b;
+    padding:55px 25px;
+    border-radius:22px;
+}
+
+.pause-icon,.end-icon {font-size:60px;margin-bottom:20px}
+.pause-box h1,.end-box h1 {font-size:36px;margin-bottom:13px}
+.pause-box p,.end-box p {color:var(--muted);line-height:1.8}
+
+.result-number {
+    font-size:65px;
+    font-weight:900;
+    color:#a4b5ff;
+    margin:25px 0 5px;
+}
+
+.result-stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:25px;
+}
+
+.result-stat {
+    background:#101a2d;
+    padding:17px 8px;
+    border-radius:12px;
+}
+
+.result-stat strong {display:block;font-size:23px}
+.result-stat small {display:block;color:var(--muted);margin-top:7px;font-size:10px}
+
+.new-record {
+    color:#ffd27b;
+    font-size:13px;
+    font-weight:900;
+    margin-top:12px;
+}
+
+@media(max-width:700px) {
+    body {padding:16px}
+    .cards {grid-template-columns:repeat(2,1fr)}
+    .stats {grid-template-columns:repeat(2,1fr)}
+    .hero h1 {letter-spacing:-2px}
+    .stat strong {font-size:22px}
+}
+
+@media(max-width:390px) {
+    .badge {display:none}
+    .grade-card {padding:14px 9px}
+    .grade-number {font-size:21px}
+    .grade-name {font-size:11px}
+    .game-label {font-size:9px;padding:9px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">∑</div>
+        <h2>MATH<span>X</span></h2>
+    </div>
+    <div class="header-right">
+        <button class="header-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
+        <div class="badge">ULTIMATE EDITION</div>
+    </div>
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="screen active">
+
+    <div class="hero">
+        <div class="tag">⚡ TRAIN YOUR BRAIN</div>
+        <h1>MASTER YOUR<br><span class="gradient">MATH SKILLS.</span></h1>
+        <p>Izberi računanje in svoj razred.<br>
+        Premagaj svoj rekord in postani MathX prvak!</p>
+    </div>
+
+    <div class="section-title">01 / IZBERI RAČUNANJE</div>
+
+    <div class="cards">
+
+        <button class="card selected" data-mode="add" onclick="selectMode('add')">
+            <div class="card-icon">➕</div>
+            <h3>Seštevanje</h3>
+            <p>Računanje plus</p>
+        </button>
+
+        <button class="card" data-mode="subtract" onclick="selectMode('subtract')">
+            <div class="card-icon">➖</div>
+            <h3>Odštevanje</h3>
+            <p>Računanje minus</p>
+        </button>
+
+        <button class="card" data-mode="multiply" onclick="selectMode('multiply')">
+            <div class="card-icon">✖️</div>
+            <h3>Množenje</h3>
+            <p>Računanje krat</p>
+        </button>
+
+        <button class="card" data-mode="divide" onclick="selectMode('divide')">
+            <div class="card-icon">➗</div>
+            <h3>Deljenje</h3>
+            <p>Računanje deljeno</p>
+        </button>
+
+    </div>
+
+    <div class="section-title" style="margin-top:30px">
+        02 / IZBERI RAZRED OSNOVNE ŠOLE
+    </div>
+
+    <div class="grade-grid">
+
+        <button class="grade-card selected" data-grade="1" onclick="selectGrade(1)">
+            <div class="grade-number">01</div>
+            <div class="grade-name">1. RAZRED</div>
+            <div class="grade-level">🟢 Zelo lahko</div>
+        </button>
+
+        <button class="grade-card" data-grade="2" onclick="selectGrade(2)">
+            <div class="grade-number">02</div>
+            <div class="grade-name">2. RAZRED</div>
+            <div class="grade-level">🟢 Lahko</div>
+        </button>
+
+        <button class="grade-card" data-grade="3" onclick="selectGrade(3)">
+            <div class="grade-number">03</div>
+            <div class="grade-name">3. RAZRED</div>
+            <div class="grade-level">🟢 Lahko+</div>
+        </button>
+
+        <button class="grade-card" data-grade="4" onclick="selectGrade(4)">
+            <div class="grade-number">04</div>
+            <div class="grade-name">4. RAZRED</div>
+            <div class="grade-level">🟡 Srednje lahko</div>
+        </button>
+
+        <button class="grade-card" data-grade="5" onclick="selectGrade(5)">
+            <div class="grade-number">05</div>
+            <div class="grade-name">5. RAZRED</div>
+            <div class="grade-level">🟡 Srednje</div>
+        </button>
+
+        <button class="grade-card" data-grade="6" onclick="selectGrade(6)">
+            <div class="grade-number">06</div>
+            <div class="grade-name">6. RAZRED</div>
+            <div class="grade-level">🟡 Srednje težko</div>
+        </button>
+
+        <button class="grade-card" data-grade="7" onclick="selectGrade(7)">
+            <div class="grade-number">07</div>
+            <div class="grade-name">7. RAZRED</div>
+            <div class="grade-level">🟠 Težko</div>
+        </button>
+
+        <button class="grade-card" data-grade="8" onclick="selectGrade(8)">
+            <div class="grade-number">08</div>
+            <div class="grade-name">8. RAZRED</div>
+            <div class="grade-level">🔴 Zelo težko</div>
+        </button>
+
+        <button class="grade-card" data-grade="9" onclick="selectGrade(9)">
+            <div class="grade-number">09</div>
+            <div class="grade-name">9. RAZRED</div>
+            <div class="grade-level">🔴 Ekstremno</div>
+        </button>
+
+    </div>
+
+    <div class="best-box">
+        <span>🏆 TVOJ NAJBOLJŠI REZULTAT</span>
+        <strong id="homeBest">0</strong>
+    </div>
+
+    <button class="primary" onclick="startGame()">ZAČNI IGRATI →</button>
+
+    <div class="footer">CREATOR: NAL KRIZAN</div>
+
+</section>
+
+<!-- GAME -->
+
+<section id="game" class="screen">
+
+    <div class="game-top">
+        <button class="secondary" onclick="backToMenu()">← MENI</button>
+        <div class="game-label" id="modeName">➕ SEŠTEVANJE</div>
+        <button class="secondary" onclick="pauseGame()">Ⅱ PAUSE</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <small>⭐ TOČKE</small>
+            <strong class="points" id="score">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>⏱️ ČAS</small>
+            <strong class="timer" id="time">90</strong>
+        </div>
+
+        <div class="stat">
+            <small>🔥 STREAK</small>
+            <strong class="streak" id="streak">0</strong>
+        </div>
+
+        <div class="stat">
+            <small>❤️ ŽIVLJENJA</small>
+            <strong class="lives" id="lives">❤️❤️❤️</strong>
+        </div>
+    </div>
+
+    <div class="timer-bar">
+        <div class="timer-progress" id="timerProgress"></div>
+    </div>
+
+    <div class="question-box">
+        <div class="question-label" id="questionLabel">1. RAZRED · REŠI RAČUN</div>
+        <div class="question" id="question">5 <span>+</span> 3 = ?</div>
+    </div>
+
+    <div class="answer-area">
+        <form id="answerForm">
+            <input id="answer" type="number" placeholder="Vpiši odgovor..." autocomplete="off" required>
+            <button class="primary" style="margin-top:13px" id="checkBtn" type="submit">
+                PREVERI ODGOVOR →
+            </button>
+        </form>
+
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="footer">CREATOR: NAL KRIZAN</div>
+
+</section>
+
+<!-- PAUSE -->
+
+<section id="pause" class="screen">
+    <div class="pause-box">
+        <div class="pause-icon">⏸️</div>
+        <h1>GAME PAUSED</h1>
+        <p>Igra je začasno ustavljena.<br>Ko boš pripravljen, nadaljuj.</p>
+        <button class="primary" onclick="resumeGame()">▶ NADALJUJ</button>
+        <button class="secondary" style="margin-top:12px;width:100%" onclick="backToMenu()">KONČAJ IGRO</button>
+    </div>
+    <div class="footer">CREATOR: NAL KRIZAN</div>
+</section>
+
+<!-- RESULTS -->
+
+<section id="end" class="screen">
+    <div class="end-box">
+        <div class="end-icon" id="endIcon">🏆</div>
+        <h1 id="endTitle">GAME OVER</h1>
+        <p id="endDescription">Tvoj rezultat je pripravljen.</p>
+
+        <div class="result-number" id="finalScore">0</div>
+        <p>SKUPNE TOČKE</p>
+
+        <div class="new-record" id="recordMessage"></div>
+
+        <div class="result-stats">
+            <div class="result-stat">
+                <strong id="correctCount">0</strong>
+                <small>PRAVILNI</small>
+            </div>
+            <div class="result-stat">
+                <strong id="wrongCount">0</strong>
+                <small>NAPAČNI</small>
+            </div>
+            <div class="result-stat">
+                <strong id="bestStreak">0</strong>
+                <small>NAJ STREAK</small>
+            </div>
+        </div>
+
+        <button class="primary" onclick="startGame()">🔄 IGRAJ ZNOVA</button>
+        <button class="secondary" style="margin-top:12px;width:100%" onclick="backToMenu()">GLAVNI MENI</button>
+    </div>
+    <div class="footer">CREATOR: NAL KRIZAN</div>
+</section>
+
+</div>
+
+<script>
+
+// ==================================
+// MATHX - NASTAVITVE
+// ==================================
+
+let selectedMode = "add";
+let selectedGrade = 1;
+
+let score = 0;
+let lives = 3;
+let streak = 0;
+let bestStreak = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+let timeLeft = 90;
+let totalTime = 90;
+
+let questionPool = [];
+let currentQuestion = null;
+
+let gameInterval = null;
+let feedbackTimeout = null;
+
+let locked = false;
+let paused = false;
+let soundEnabled = true;
+
+const modeNames = {
+    add: "➕ SEŠTEVANJE",
+    subtract: "➖ ODŠTEVANJE",
+    multiply: "✖️ MNOŽENJE",
+    divide: "➗ DELJENJE"
+};
+
+// Nastavitve za posamezne razrede.
+// maxAdd = največje dovoljeno število pri seštevanju
+// factor = največje število pri množenju in deljenju
+// time = čas igre
+
+const gradeSettings = {
+    1: {maxAdd:10, factor:5, time:90, level:"Zelo lahko"},
+    2: {maxAdd:20, factor:10, time:85, level:"Lahko"},
+    3: {maxAdd:100, factor:12, time:80, level:"Lahko+"},
+    4: {maxAdd:1000, factor:20, time:75, level:"Srednje lahko"},
+    5: {maxAdd:10000, factor:30, time:70, level:"Srednje"},
+    6: {maxAdd:100000, factor:40, time:65, level:"Srednje težko"},
+    7: {maxAdd:1000000, factor:50, time:60, level:"Težko"},
+    8: {maxAdd:10000000, factor:75, time:55, level:"Zelo težko"},
+    9: {maxAdd:100000000, factor:100, time:50, level:"Ekstremno"}
+};
+
+// ==================================
+// SHRAMBA REKORDOV
+// ==================================
+
+function getBestScore() {
+    try {
+        return Number(localStorage.getItem("mathx_best") || 0);
+    } catch(e) {
+        return 0;
+    }
+}
+
+function saveBestScore(value) {
+    try {
+        localStorage.setItem("mathx_best", String(value));
+    } catch(e) {}
+}
+
+function updateBestDisplay() {
+    document.getElementById("homeBest").textContent = getBestScore();
+}
+
+// ==================================
+// ZVOK
+// ==================================
+
+let audioContext = null;
+
+function playSound(type) {
+    if (!soundEnabled) return;
+
+    try {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioClass) return;
+
+        if (!audioContext) audioContext = new AudioClass();
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        const now = audioContext.currentTime;
+
+        if (type === "correct") {
+            oscillator.frequency.setValueAtTime(600,now);
+            oscillator.frequency.setValueAtTime(850,now+0.1);
+        } else {
+            oscillator.frequency.setValueAtTime(220,now);
+            oscillator.frequency.setValueAtTime(130,now+0.15);
+        }
+
+        gain.gain.setValueAtTime(0.13,now);
+        gain.gain.exponentialRampToValueAtTime(0.001,now+0.25);
+
+        oscillator.start(now);
+        oscillator.stop(now+0.26);
+
+    } catch(e) {}
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById("soundBtn").textContent =
+        soundEnabled ? "🔊" : "🔇";
+}
+
+// ==================================
+// IZBIRA
+// ==================================
+
+function selectMode(mode) {
+    selectedMode = mode;
+
+    document.querySelectorAll(".card").forEach(card => {
+        card.classList.toggle(
+            "selected",
+            card.dataset.mode === mode
+        );
+    });
+}
+
+function selectGrade(grade) {
+    selectedGrade = grade;
+
+    document.querySelectorAll(".grade-card").forEach(card => {
+        card.classList.toggle(
+            "selected",
+            Number(card.dataset.grade) === grade
+        );
+    });
+}
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+// ==================================
+// GENERATOR RAČUNOV
+// ==================================
+
+function randomInt(min,max) {
+    return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function shuffle(array) {
+    for (let i=array.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*(i+1));
+        [array[i],array[j]]=[array[j],array[i]];
+    }
+    return array;
+}
+
+function createQuestions(mode) {
+
+    const config = gradeSettings[selectedGrade];
+    const max = config.maxAdd;
+    const factor = config.factor;
+
+    const questions = [];
+    const used = new Set();
+
+    let possible = 0;
+
+    if (mode === "add" || mode === "subtract") {
+        possible = (max+1)*(max+2)/2;
+    }
+
+    if (mode === "multiply") {
+        possible = factor*(factor+1)/2;
+    }
+
+    if (mode === "divide") {
+        for (let a=1;a<=factor;a++) {
+            for (let b=1;b<=factor;b++) {
+                if (a%b===0) possible++;
+            }
+        }
+    }
+
+    // Največ 300 različnih računov na posamezen krog.
+    const target = Math.min(300,possible);
+
+    while (questions.length < target) {
+
+        let a,b,answer,symbol,key;
+
+        if (mode === "add") {
+            a=randomInt(0,max);
+            b=randomInt(0,max-a);
+
+            if (a>b) [a,b]=[b,a];
+
+            answer=a+b;
+            symbol="+";
+            key=a+","+b;
+        }
+
+        else if (mode === "subtract") {
+            a=randomInt(0,max);
+            b=randomInt(0,a);
+
+            answer=a-b;
+            symbol="−";
+            key=a+","+b;
+        }
+
+        else if (mode === "multiply") {
+            a=randomInt(1,factor);
+            b=randomInt(a,factor);
+
+            answer=a*b;
+            symbol="×";
+            key=a+","+b;
+        }
+
+        else {
+            a=randomInt(1,factor);
+            b=randomInt(1,factor);
+
+            if (a%b!==0) continue;
+
+            answer=a/b;
+            symbol="÷";
+            key=a+","+b;
+        }
+
+        if (used.has(key)) continue;
+
+        used.add(key);
+
+        questions.push({
+            a:a,
+            b:b,
+            answer:answer,
+            symbol:symbol
+        });
+    }
+
+    return shuffle(questions);
+}
+
+// ==================================
+// ZAČETEK IGRE
+// ==================================
+
+function startGame() {
+
+    clearInterval(gameInterval);
+    clearTimeout(feedbackTimeout);
+
+    score=0;
+    lives=3;
+    streak=0;
+    bestStreak=0;
+    correctCount=0;
+    wrongCount=0;
+
+    totalTime=gradeSettings[selectedGrade].time;
+    timeLeft=totalTime;
+
+    locked=false;
+    paused=false;
+
+    questionPool=createQuestions(selectedMode);
+
+    document.getElementById("modeName").textContent =
+        modeNames[selectedMode];
+
+    document.getElementById("questionLabel").textContent =
+        selectedGrade+". RAZRED · "+gradeSettings[selectedGrade].level.toUpperCase();
+
+    updateStats();
+    updateProgress();
+
+    showScreen("game");
+
+    nextQuestion();
+
+    gameInterval=setInterval(() => {
+        if (paused || locked) return;
+
+        timeLeft--;
+
+        updateStats();
+        updateProgress();
+
+        if (timeLeft<=0) {
+            endGame("time");
+        }
+
+    },1000);
+}
+
+// ==================================
+// NASLEDNJI RAČUN
+// ==================================
+
+function nextQuestion() {
+
+    if (lives<=0 || timeLeft<=0) return;
+
+    if (questionPool.length===0) {
+        questionPool=createQuestions(selectedMode);
+    }
+
+    currentQuestion=questionPool.pop();
+
+    document.getElementById("question").innerHTML =
+        currentQuestion.a+
+        ' <span>'+currentQuestion.symbol+'</span> '+
+        currentQuestion.b+" = ?";
+
+    document.getElementById("answer").value="";
+    document.getElementById("feedback").textContent="";
+    document.getElementById("checkBtn").disabled=false;
+
+    locked=false;
+
+    document.getElementById("answer").focus();
+}
+
+// ==================================
+// PREVERJANJE ODGOVORA
+// ==================================
+
+document.getElementById("answerForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        if (locked || paused || lives<=0 || timeLeft<=0) return;
+
+        const input=document.getElementById("answer");
+        const feedback=document.getElementById("feedback");
+
+        if (input.value.trim()==="") return;
+
+        const userAnswer=Number(input.value);
+
+        locked=true;
+        document.getElementById("checkBtn").disabled=true;
+
+        if (userAnswer===currentQuestion.answer) {
+
+            correctCount++;
+            streak++;
+            bestStreak=Math.max(bestStreak,streak);
+
+            score++;
+
+            feedback.textContent="✓ PRAVILNO! +1 TOČKA";
+            feedback.className="feedback correct";
+
+            playSound("correct");
+
+            if (streak%5===0) {
+                score+=2;
+                feedback.textContent="🔥 "+streak+
+                    " ZAPORED! BONUS +2 TOČKI!";
+            }
+
+        } else {
+
+            wrongCount++;
+            lives--;
+            streak=0;
+
+            feedback.textContent=
+                "✕ NAPAČNO! PRAVILEN ODGOVOR: "+
+                currentQuestion.answer;
+
+            feedback.className="feedback wrong";
+
+            playSound("wrong");
+        }
+
+        updateStats();
+
+        feedbackTimeout=setTimeout(() => {
+
+            if (lives<=0) {
+                endGame("lives");
+            } else {
+                nextQuestion();
+            }
+
+        },850);
+    }
+);
+
+// ==================================
+// STATISTIKA
+// ==================================
+
+function updateStats() {
+
+    document.getElementById("score").textContent=score;
+    document.getElementById("time").textContent=timeLeft;
+    document.getElementById("streak").textContent=streak+" 🔥";
+
+    document.getElementById("lives").textContent=
+        "❤️".repeat(lives)+"🖤".repeat(3-lives);
+}
+
+function updateProgress() {
+
+    const percentage=Math.max(0,(timeLeft/totalTime)*100);
+
+    const bar=document.getElementById("timerProgress");
+
+    bar.style.width=percentage+"%";
+
+    bar.style.background=timeLeft<=10
+        ? "linear-gradient(90deg,#ff526d,#ff9a76)"
+        : "linear-gradient(90deg,#6b91ff,#bd7cff)";
+}
+
+// ==================================
+// PAUSE
+// ==================================
+
+function pauseGame() {
+
+    if (locked || timeLeft<=0 || lives<=0) return;
+
+    paused=true;
+    clearInterval(gameInterval);
+
+    showScreen("pause");
+}
+
+function resumeGame() {
+
+    paused=false;
+    showScreen("game");
+
+    gameInterval=setInterval(() => {
+
+        if (paused || locked) return;
+
+        timeLeft--;
+
+        updateStats();
+        updateProgress();
+
+        if (timeLeft<=0) {
+            endGame("time");
+        }
+
+    },1000);
+
+    document.getElementById("answer").focus();
+}
+
+// ==================================
+// KONEC IGRE
+// ==================================
+
+function endGame(reason) {
+
+    clearInterval(gameInterval);
+    clearTimeout(feedbackTimeout);
+
+    locked=true;
+    paused=false;
+    currentQuestion=null;
+
+    const oldBest=getBestScore();
+    const isRecord=score>oldBest;
+
+    if (isRecord) {
+        saveBestScore(score);
+    }
+
+    document.getElementById("finalScore").textContent=score;
+    document.getElementById("correctCount").textContent=correctCount;
+    document.getElementById("wrongCount").textContent=wrongCount;
+    document.getElementById("bestStreak").textContent=bestStreak;
+
+    document.getElementById("recordMessage").textContent=
+        isRecord ? "🏆 NEW PERSONAL RECORD!" : "";
+
+    if (reason==="time") {
+        document.getElementById("endTitle").textContent="TIME'S UP!";
+        document.getElementById("endIcon").textContent="⏰";
+        document.getElementById("endDescription").textContent=
+            "Čas je potekel! Poglej svoj rezultat.";
+    } else {
+        document.getElementById("endTitle").textContent="GAME OVER!";
+        document.getElementById("endIcon").textContent="💔";
+        document.getElementById("endDescription").textContent=
+            "Izgubil si vsa življenja. Poskusi znova!";
+    }
+
+    updateBestDisplay();
+    showScreen("end");
+}
+
+// ==================================
+// NAZAJ V MENI
+// ==================================
+
+function backToMenu() {
+
+    clearInterval(gameInterval);
+    clearTimeout(feedbackTimeout);
+
+    locked=true;
+    paused=false;
+    currentQuestion=null;
+
+    updateBestDisplay();
+    showScreen("home");
+}
+
+// ==================================
+// ZAČETNE NASTAVITVE
+// ==================================
+
+updateBestDisplay();
+
+</script>
+</body>
+</html>
