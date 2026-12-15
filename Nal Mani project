@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathX Ultimate</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+:root{--bg:#06080f;--accent:#5b8cff;--accent2:#b06cff;--text:#f4f6ff;--muted:#8a96b4;--glass:#ffffff0d;--line:#ffffff1a;--green:#3ef0a5;--red:#ff5c7a;--gold:#ffd47d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;padding:24px 24px 90px;display:flex;justify-content:center;overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.orb{position:fixed;border-radius:50%;filter:blur(120px);opacity:.4;z-index:-2;transition:background 1s;animation:drift 16s ease-in-out infinite}
+.o1{width:540px;height:540px;background:var(--accent);top:-180px;left:-160px}
+.o2{width:500px;height:500px;background:var(--accent2);bottom:-180px;right:-160px;animation-delay:-8s}
+@keyframes drift{50%{transform:translate(80px,60px) scale(1.15)}}
+.dot{position:fixed;bottom:-20px;border-radius:50%;background:#fff;opacity:0;z-index:-1;animation:rise linear infinite}
+@keyframes rise{10%{opacity:.35}100%{transform:translateY(-110vh);opacity:0}}
+.app{width:100%;max-width:880px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:27px;font-weight:900;box-shadow:0 0 35px var(--accent)}
+.logo h2{font-size:25px;font-weight:900;letter-spacing:1px}.logo h2 span{color:var(--accent)}
+.hdr{display:flex;gap:10px;align-items:center}
+.iconbtn{background:var(--glass);border:1px solid var(--line);padding:10px 14px;border-radius:13px}
+.badge{padding:9px 14px;border-radius:30px;border:1px solid var(--accent);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px}
+.screen{display:none;animation:appear .4s ease}.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero{text-align:center;margin-bottom:34px}
+.tag{display:inline-block;background:var(--glass);border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:20px}
+.hero h1{font-size:clamp(42px,9vw,80px);line-height:1;font-weight:900;letter-spacing:-4px}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.hero p{color:var(--muted);margin-top:18px;font-size:15px;line-height:1.8}
+.section-title{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--muted);margin:26px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px 12px;text-align:center;transition:.3s;backdrop-filter:blur(14px)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--c),transparent 70%);opacity:0;transition:.3s}
+.card:hover{transform:translateY(-5px)}.card:hover::before{opacity:.25}
+.card.selected{border-color:var(--c);box-shadow:0 0 38px -5px var(--c)}.card.selected::before{opacity:.35}
+.card>*{position:relative}
+.card-icon{font-size:38px;margin-bottom:10px;font-weight:900;color:var(--c)}
+.card h3{font-size:15px;margin-bottom:5px}.card p{font-size:11px;color:var(--muted)}
+.hint{display:none;margin-top:12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--muted);font-size:12px;line-height:1.7}
+.hint.show{display:block}
+.best-box{margin-top:26px;padding:19px 22px;border:1px solid var(--line);background:var(--glass);border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.best-box span{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:1px}
+.best-box strong{color:var(--gold);font-size:30px}
+.primary{width:100%;max-width:440px;display:block;margin:24px auto 0;padding:19px;border:0;border-radius:16px;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff;font-weight:900;font-size:14px;letter-spacing:2px;box-shadow:0 10px 35px -5px var(--accent);transition:.25s}
+.primary:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.12)}
+.primary:disabled{opacity:.5;cursor:default;transform:none}
+.secondary{background:var(--glass);border:1px solid var(--line);padding:11px 17px;border-radius:12px;font-size:12px;font-weight:800;color:#c8d2ea}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.game-label{background:var(--glass);border:1px solid var(--accent);color:var(--accent);padding:10px 16px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stat small{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px}
+.stat strong{display:block;font-size:25px;margin-top:6px}
+.points{color:var(--accent)}.timer{color:#ffd27b}.streak{color:#ffa860}.lives{font-size:19px!important;letter-spacing:2px}
+.bar{height:8px;border-radius:20px;background:#ffffff14;overflow:hidden;margin-bottom:20px}
+.bar>div{width:100%;height:100%;border-radius:20px;transition:width .3s linear}
+.question-box{text-align:center;padding:40px 12px;border-radius:28px;background:radial-gradient(circle at 50% 0%,var(--accent),transparent 75%),var(--glass);background-blend-mode:soft-light;border:1px solid var(--line);transition:box-shadow .3s}
+.question-box.pop{animation:pop .4s;box-shadow:0 0 50px -5px var(--green)}
+.question-box.shake{animation:shake .4s;box-shadow:0 0 50px -5px var(--red)}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.question-label{font-size:11px;color:var(--muted);letter-spacing:3px;font-weight:800;margin-bottom:20px}
+.question{font-size:clamp(30px,7.5vw,68px);font-weight:900;letter-spacing:-1px;overflow-wrap:anywhere}
+.question span.op{color:var(--accent)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.1;margin:0 .08em}
+.frac i{font-style:normal;padding:0 .2em}
+.frac i:first-child{border-bottom:.07em solid currentColor}
+.answer-area{max-width:420px;margin:22px auto}
+.answer-area input{width:100%;padding:18px;background:#0a0f1ecc;color:#fff;border:2px solid #ffffff22;border-radius:16px;outline:none;text-align:center;font-size:26px;font-weight:800}
+.answer-area input:focus{border-color:var(--accent);box-shadow:0 0 28px -4px var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.pad button{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:20px;font-weight:800;transition:.15s}
+.pad button:hover{background:#ffffff1c}.pad button:active{transform:scale(.93)}
+.pad .del{color:var(--red)}.pad .ok{background:linear-gradient(100deg,var(--accent),var(--accent2));border:0}
+.pad.extra button{color:var(--accent)}
+.feedback{min-height:30px;text-align:center;margin-top:14px;font-size:13px;font-weight:800}
+.correct{color:var(--green)}.wrong{color:var(--red)}
+.pause-box,.end-box{text-align:center;background:var(--glass);border:1px solid var(--line);padding:52px 24px;border-radius:28px}
+.big-icon{font-size:62px;margin-bottom:16px}
+.pause-box h1,.end-box h1{font-size:36px;margin-bottom:12px}
+.pause-box p,.end-box p{color:var(--muted);line-height:1.8}
+.result-number{font-size:76px;font-weight:900;margin:20px 0 4px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.new-record{color:#ffd27b;font-size:14px;font-weight:900;margin-top:12px}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.result-stat{background:#ffffff0a;border:1px solid var(--line);padding:16px 8px;border-radius:16px}
+.result-stat strong{display:block;font-size:24px}
+.result-stat small{display:block;color:var(--muted);margin-top:7px;font-size:10px;letter-spacing:1px}
+
+/* ---------- ocene in mnenja ---------- */
+.reviews{margin-top:34px}
+.rev-summary{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.rev-avg{font-size:44px;font-weight:900;color:var(--gold);line-height:1}
+.rev-count{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:1px}
+.stars-static{color:var(--gold);font-size:18px;letter-spacing:2px}
+.rev-form{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(12px)}
+.rev-form h3{font-size:15px;margin-bottom:12px}
+.star-picker{display:flex;gap:6px;margin-bottom:14px}
+.star-picker button{background:none;border:0;font-size:38px;line-height:1;color:#ffffff30;transition:.15s;padding:2px}
+.star-picker button.on{color:var(--gold);text-shadow:0 0 18px var(--gold)}
+.star-picker button:hover{transform:scale(1.15)}
+.rev-form input,.rev-form textarea{width:100%;background:#0a0f1ecc;color:#fff;border:1px solid #ffffff22;border-radius:12px;padding:12px 14px;outline:none;margin-bottom:10px;font-size:14px}
+.rev-form textarea{min-height:84px;resize:vertical}
+.rev-form input:focus,.rev-form textarea:focus{border-color:var(--accent)}
+.rev-msg{min-height:20px;font-size:12px;font-weight:800;margin-top:8px}
+.rev-note{color:var(--muted);font-size:11px;line-height:1.6;margin-top:8px}
+.rev-list{margin-top:18px;display:grid;gap:10px}
+.rev-item{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rev-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.rev-name{font-weight:800;font-size:13px}
+.rev-date{color:var(--muted);font-size:10px}
+.rev-text{color:#cdd5ee;font-size:13px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
+.rev-empty{color:var(--muted);font-size:13px;text-align:center;padding:14px}
+
+/* ---------- avtorji (levi kot) ---------- */
+.credit{position:fixed;left:12px;bottom:12px;z-index:10;padding:10px 14px;border-radius:14px;background:#0a0f1ecc;border:1px solid var(--line);backdrop-filter:blur(10px);font-size:11px;line-height:1.7;color:var(--muted);pointer-events:none}
+.credit b{color:var(--text)}
+
+@media(max-width:700px){body{padding:14px 14px 90px}.cards,.stats{grid-template-columns:repeat(2,1fr)}.hero h1{letter-spacing:-2px}}
+@media(max-width:390px){.badge{display:none}.credit{font-size:10px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<div class="credit">
+  👑 Creator: <b>Nal Križan</b><br>
+  🤝 Pomagal: <b>Claude</b> (Anthropic)
+</div>
+
+<div class="app">
+
+<header>
+  <div class="logo"><div class="logo-icon">∑</div><h2>MATH<span>X</span></h2></div>
+  <div class="hdr">
+    <button class="iconbtn" id="soundBtn" onclick="toggleSound()">🔊</button>
+    <div class="badge">ULTIMATE</div>
+  </div>
+</header>
+
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="tag">⚡ TRAIN YOUR BRAIN</div>
+    <h1>MASTER YOUR<br><span class="grad">MATH SKILLS.</span></h1>
+    <p>Izberi vrsto računanja.<br>Premagaj svoj rekord in postani MathX prvak!</p>
+  </div>
+
+  <div class="section-title">01 / OSNOVNO RAČUNANJE</div>
+  <div class="cards" id="basicCards"></div>
+  <div class="hint" id="basicHint">➕➖ Števila so do 200, rezultat pa je lahko tudi negativen. Odgovor lahko vpišeš z minusom (npr. −45).</div>
+
+  <div class="section-title">02 / RACIONALNA ŠTEVILA (ℚ)</div>
+  <div class="cards" id="ratCards"></div>
+  <div class="hint" id="ratHint">ℚ Računi z ulomki, decimalkami in negativnimi števili. Odgovor lahko vpišeš kot ulomek (3/4) ali kot decimalko (0,75).</div>
+
+  <div class="best-box"><span>🏆 NAJBOLJŠI REZULTAT ZA TO IZBIRO</span><strong id="homeBest">0</strong></div>
+  <button class="primary" onclick="startGame()">ZAČNI IGRATI →</button>
+
+  <div class="reviews" id="reviewsSection">
+    <div class="section-title">03 / OCENE IN MNENJA</div>
+    <div class="rev-summary">
+      <div class="rev-avg" id="revAvg">–</div>
+      <div>
+        <div class="stars-static" id="revAvgStars">☆☆☆☆☆</div>
+        <div class="rev-count" id="revCount">NALAGAM…</div>
+      </div>
+    </div>
+
+    <div class="rev-form">
+      <h3>⭐ Kako ti je bila všeč stran?</h3>
+      <div class="star-picker" id="starPicker"></div>
+      <input id="revName" type="text" maxlength="24" placeholder="Tvoje ime (neobvezno)">
+      <textarea id="revText" maxlength="300" placeholder="Napiši svoje mnenje (neobvezno)…"></textarea>
+      <button class="primary" style="margin-top:4px" id="revSubmit" onclick="submitReview()">POŠLJI OCENO</button>
+      <div class="rev-msg" id="revMsg"></div>
+      <div class="rev-note" id="revNote"></div>
+    </div>
+
+    <div class="rev-list" id="revList"></div>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <div class="game-top">
+    <button class="secondary" onclick="backToMenu()">← MENI</button>
+    <div class="game-label" id="modeName"></div>
+    <button class="secondary" onclick="pauseGame()">Ⅱ PAUZA</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>⭐ TOČKE</small><strong class="points" id="score">0</strong></div>
+    <div class="stat"><small>⏱️ ČAS</small><strong class="timer" id="time">90</strong></div>
+    <div class="stat"><small>🔥 STREAK</small><strong class="streak" id="streak">0</strong></div>
+    <div class="stat"><small>❤️ ŽIVLJENJA</small><strong class="lives" id="lives">❤️❤️❤️</strong></div>
+  </div>
+  <div class="bar"><div id="timerProgress"></div></div>
+
+  <div class="question-box" id="questionBox">
+    <div class="question-label" id="questionLabel"></div>
+    <div class="question" id="question"></div>
+  </div>
+
+  <div class="answer-area">
+    <form id="answerForm">
+      <input id="answer" type="text" autocomplete="off" placeholder="Vpiši odgovor...">
+      <div class="pad extra" id="padExtra">
+        <button type="button" id="kMinus" onclick="pad('-')">−</button>
+        <button type="button" id="kComma" onclick="pad(',')">,</button>
+        <button type="button" id="kSlash" onclick="pad('/')">/</button>
+      </div>
+      <div class="pad">
+        <button type="button" onclick="pad('1')">1</button><button type="button" onclick="pad('2')">2</button><button type="button" onclick="pad('3')">3</button>
+        <button type="button" onclick="pad('4')">4</button><button type="button" onclick="pad('5')">5</button><button type="button" onclick="pad('6')">6</button>
+        <button type="button" onclick="pad('7')">7</button><button type="button" onclick="pad('8')">8</button><button type="button" onclick="pad('9')">9</button>
+        <button type="button" class="del" onclick="padDel()">⌫</button>
+        <button type="button" onclick="pad('0')">0</button>
+        <button type="submit" class="ok" id="checkBtn">✓</button>
+      </div>
+    </form>
+    <div class="feedback" id="feedback"></div>
+  </div>
+</section>
+
+<section id="pause" class="screen">
+  <div class="pause-box">
+    <div class="big-icon">⏸️</div>
+    <h1>PAVZA</h1>
+    <p>Igra je začasno ustavljena.<br>Ko boš pripravljen, nadaljuj.</p>
+    <button class="primary" onclick="resumeGame()">▶ NADALJUJ</button>
+    <button class="secondary" style="margin-top:12px;width:100%" onclick="backToMenu()">KONČAJ IGRO</button>
+  </div>
+</section>
+
+<section id="end" class="screen">
+  <div class="end-box">
+    <div class="big-icon" id="endIcon">🏆</div>
+    <h1 id="endTitle">GAME OVER</h1>
+    <p id="endDescription"></p>
+    <div class="result-number" id="finalScore">0</div>
+    <p>SKUPNE TOČKE</p>
+    <div class="new-record" id="recordMessage"></div>
+    <div class="result-stats">
+      <div class="result-stat"><strong id="correctCount">0</strong><small>PRAVILNI</small></div>
+      <div class="result-stat"><strong id="wrongCount">0</strong><small>NAPAČNI</small></div>
+      <div class="result-stat"><strong id="bestStreak">0</strong><small>NAJ STREAK</small></div>
+    </div>
+    <button class="primary" onclick="startGame()">🔄 IGRAJ ZNOVA</button>
+    <button class="secondary" style="margin-top:12px;width:100%" onclick="goReview()">⭐ OCENI STRAN</button>
+    <button class="secondary" style="margin-top:12px;width:100%" onclick="backToMenu()">GLAVNI MENI</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* =====================================================================
+   NASTAVITEV SKUPNIH OCEN (da jih vidijo vsi, tudi na telefonih)
+   Vpiši URL svoje Firebase Realtime Database, npr.:
+   "https://mathx-12345-default-rtdb.europe-west1.firebasedatabase.app"
+   Če je prazno, se ocene shranjujejo samo v tej napravi (localStorage).
+   ===================================================================== */
+const REVIEWS_URL = "";
+
+let selectedMode="add";
+let score=0,lives=3,streak=0,bestStreak=0,correctCount=0,wrongCount=0;
+let timeLeft=90,totalTime=90;
+let currentQuestion=null,gameInterval=null,feedbackTimeout=null;
+let locked=false,paused=false,soundEnabled=true;
+
+const modeInfo={
+  add:{icon:"+",title:"Seštevanje",sub:"Računanje plus",n:"+ SEŠTEVANJE",c:["#5b8cff","#b06cff"]},
+  subtract:{icon:"−",title:"Odštevanje",sub:"Računanje minus",n:"− ODŠTEVANJE",c:["#b06cff","#ff6cc8"]},
+  multiply:{icon:"×",title:"Množenje",sub:"Računanje krat",n:"× MNOŽENJE",c:["#3ef0a5","#35b8ff"]},
+  divide:{icon:"÷",title:"Deljenje",sub:"Računanje deljeno",n:"÷ DELJENJE",c:["#ffa860","#ff5c7a"]},
+  r_add:{icon:"ℚ+",title:"Seštevanje",sub:"ulomki, decimalke",n:"ℚ SEŠTEVANJE",c:["#35d6ff","#5b8cff"]},
+  r_subtract:{icon:"ℚ−",title:"Odštevanje",sub:"ulomki, decimalke",n:"ℚ ODŠTEVANJE",c:["#ff6cc8","#b06cff"]},
+  r_multiply:{icon:"ℚ×",title:"Množenje",sub:"ulomki, decimalke",n:"ℚ MNOŽENJE",c:["#a8f03e","#3ef0a5"]},
+  r_divide:{icon:"ℚ÷",title:"Deljenje",sub:"ulomki, decimalke",n:"ℚ DELJENJE",c:["#ffd23e","#ffa860"]}
+};
+
+// max = največje število pri + in − (do 200)
+// ma, mb = največji števili pri × in ÷ (do 20)
+const LEVEL={max:200,ma:20,mb:20,time:90};
+
+function $(id){return document.getElementById(id)}
+function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function isRat(){return selectedMode.indexOf("r_")===0}
+function baseOp(){return selectedMode.replace("r_","")}
+
+// ---------- ozadje ----------
+for(let i=0;i<22;i++){
+  const d=document.createElement("div"),s=ri(2,5);
+  d.className="dot";
+  d.style.cssText="left:"+ri(0,100)+"%;width:"+s+"px;height:"+s+"px;animation-duration:"+ri(12,28)+"s;animation-delay:-"+ri(0,25)+"s";
+  document.body.appendChild(d);
+}
+
+// ---------- rekordi ----------
+function bestKey(){return "mathx_best_"+selectedMode}
+function getBest(){try{return Number(localStorage.getItem(bestKey())||0)}catch(e){return 0}}
+function saveBest(v){try{localStorage.setItem(bestKey(),String(v))}catch(e){}}
+function updateBestDisplay(){$("homeBest").textContent=getBest()}
+
+// ---------- zvok ----------
+let audioContext=null;
+function playSound(type){
+  if(!soundEnabled)return;
+  try{
+    const A=window.AudioContext||window.webkitAudioContext;
+    if(!A)return;
+    if(!audioContext)audioContext=new A();
+    if(audioContext.state==="suspended")audioContext.resume();
+    const o=audioContext.createOscillator(),g=audioContext.createGain();
+    o.connect(g);g.connect(audioContext.destination);
+    const t=audioContext.currentTime;
+    if(type==="correct"){o.frequency.setValueAtTime(600,t);o.frequency.setValueAtTime(850,t+.1)}
+    else{o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(130,t+.15)}
+    g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);
+    o.start(t);o.stop(t+.26);
+  }catch(e){}
+}
+function toggleSound(){soundEnabled=!soundEnabled;$("soundBtn").textContent=soundEnabled?"🔊":"🔇"}
+
+// ---------- začetni zaslon ----------
+function buildHome(){
+  const row=ids=>ids.map(id=>{
+    const m=modeInfo[id];
+    return '<button class="card'+(id===selectedMode?' selected':'')+'" data-mode="'+id+'" style="--c:'+m.c[0]+'" onclick="selectMode(\''+id+'\')"><div class="card-icon">'+m.icon+'</div><h3>'+m.title+'</h3><p>'+m.sub+'</p></button>';
+  }).join("");
+  $("basicCards").innerHTML=row(["add","subtract","multiply","divide"]);
+  $("ratCards").innerHTML=row(["r_add","r_subtract","r_multiply","r_divide"]);
+}
+function selectMode(mode){
+  selectedMode=mode;
+  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("selected",c.dataset.mode===mode));
+  const r=document.documentElement.style;
+  r.setProperty("--accent",modeInfo[mode].c[0]);
+  r.setProperty("--accent2",modeInfo[mode].c[1]);
+  $("ratHint").classList.toggle("show",isRat());
+  $("basicHint").classList.toggle("show",!isRat()&&(mode==="add"||mode==="subtract"));
+  updateBestDisplay();
+}
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+}
+
+// ---------- ulomki (natančno s celimi števili) ----------
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a}
+function F(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;return{n:n/g,d:d/g}}
+function fop(op,a,b){
+  if(op==="add")return F(a.n*b.d+b.n*a.d,a.d*b.d);
+  if(op==="subtract")return F(a.n*b.d-b.n*a.d,a.d*b.d);
+  if(op==="multiply")return F(a.n*b.n,a.d*b.d);
+  return F(a.n*b.d,a.d*b.n);
+}
+const SYM={add:"+",subtract:"−",multiply:"×",divide:"÷"};
+
+function fmtInt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f").replace("-","−")}
+function fmtDec(f){
+  let k=0,p=1;
+  while(k<=6&&p%f.d!==0){k++;p*=10}
+  if(k>6)return (f.n/f.d).toFixed(4).replace(".",",");
+  const s=Math.abs(f.n)*(p/f.d);
+  return (f.n<0?"−":"")+Math.floor(s/p)+(k?","+String(s%p).padStart(k,"0"):"");
+}
+function fmtFrac(f){return f.d===1?String(f.n).replace("-","−"):(f.n<0?"−":"")+Math.abs(f.n)+"/"+f.d}
+function wrap(neg,s,second){return neg&&second?"("+s+")":s}
+function htmlFrac(o,second){
+  return wrap(o.n<0,(o.n<0?"−":"")+'<span class="frac"><i>'+Math.abs(o.n)+'</i><i>'+o.d+'</i></span>',second);
+}
+function build(a,op,b,ah,bh,ans,ansText){
+  return{html:ah+' <span class="op">'+SYM[op]+'</span> '+bh+' = ?',ans:ans,ansText:ansText};
+}
+
+// ---------- generatorji računov ----------
+function intQ(op){
+  const c=LEVEL;
+  let a,b;
+  if(op==="add"||op==="subtract"){
+    // števila do 200, rezultat je lahko negativen
+    a=ri(0,c.max);b=ri(0,c.max);
+    if(Math.random()<.45)a=-a;
+    if(Math.random()<.45)b=-b;
+  }
+  else if(op==="multiply"){a=ri(1,c.ma);b=ri(1,c.mb)}   // največ 20 × 20
+  else{b=ri(1,c.ma);a=b*ri(1,c.mb)}                      // delitelj in količnik do 20
+  const ans=fop(op,F(a),F(b));
+  return build(a,op,b,fmtInt(a),wrap(b<0,fmtInt(b),true),ans,fmtFrac(ans));
+}
+function decQ(op,t){
+  const k=t<=2?1:2,p=Math.pow(10,k);
+  const bound=(op==="add"||op==="subtract")?200:20;   // + − do 200, × ÷ do 20
+  const sg=x=>(t>=3&&Math.random()<.4)?-x:x;
+  let a=F(sg(ri(1,bound*p-1)),p),b,ans;
+  if(op==="add"||op==="subtract")b=F(sg(ri(1,bound*p-1)),p);
+  else if(op==="multiply")b=(t>=4&&Math.random()<.5)?F(sg(ri(11,39)),10):F(sg(ri(2,10)));
+  else{b=F(sg(ri(2,10)));const q=F(ri(1,20*p),p);a=fop("multiply",b,q)}
+  ans=op==="divide"?fop("divide",a,b):fop(op,a,b);
+  return build(a,op,b,fmtDec(a),wrap(b.n<0,fmtDec(b),true),ans,fmtDec(ans));
+}
+function fracQ(op,t){
+  const dm=[0,6,8,10,12,15][t],neg=true;
+  function one(dd){
+    const d=dd||ri(2,dm);let n=1,i=0;
+    do{n=ri(1,d-1);i++}while(gcd(n,d)!==1&&i<40);
+    if(gcd(n,d)!==1)n=1;
+    return{n:(neg&&Math.random()<.35)?-n:n,d:d};
+  }
+  const a=one(),b=(t===1&&(op==="add"||op==="subtract"))?one(a.d):one();
+  const ans=fop(op,F(a.n,a.d),F(b.n,b.d));
+  return build(a,op,b,htmlFrac(a),htmlFrac(b,true),ans,fmtFrac(ans));
+}
+function makeQuestion(){
+  const op=baseOp();
+  if(!isRat())return intQ(op);
+  const t=ri(2,4); // mešana težavnost
+  return Math.random()<.5?decQ(op,t):fracQ(op,t);
+}
+
+// ---------- vnos ----------
+function parseAns(s){
+  s=s.trim().replace(/−/g,"-").replace(/\s/g,"");
+  let m=s.match(/^(-?\d+)\/(-?\d+)$/);
+  if(m){const d=Number(m[2]);return d===0?null:F(Number(m[1]),d)}
+  m=s.match(/^(-?)(\d+)(?:[.,](\d+))?$/);
+  if(m){
+    const dec=m[3]||"";
+    if(dec.length>6)return null;
+    const n=Number(m[2]+dec);
+    return F(m[1]?-n:n,Math.pow(10,dec.length));
+  }
+  return null;
+}
+function pad(d){if(locked)return;const i=$("answer");if(i.value.length<16)i.value+=d}
+function padDel(){if(locked)return;const i=$("answer");i.value=i.value.slice(0,-1)}
+$("answer").addEventListener("input",e=>{e.target.value=e.target.value.replace(/[^0-9\-−,.\/]/g,"")});
+if(window.matchMedia&&matchMedia("(pointer:coarse)").matches)$("answer").setAttribute("inputmode","none");
+
+function setupPad(){
+  const rat=isRat(),op=baseOp(),minus=rat||op==="add"||op==="subtract";
+  $("kMinus").style.display=minus?"":"none";
+  $("kComma").style.display=rat?"":"none";
+  $("kSlash").style.display=rat?"":"none";
+  $("padExtra").style.display=minus?"":"none";
+  $("answer").placeholder=rat?"npr. 3/4 ali -0,75":(minus?"npr. -45":"Vpiši odgovor...");
+}
+
+// ---------- igra ----------
+function startTimer(){
+  clearInterval(gameInterval);
+  gameInterval=setInterval(()=>{
+    if(paused||locked)return;
+    timeLeft--;updateStats();updateProgress();
+    if(timeLeft<=0)endGame("time");
+  },1000);
+}
+function startGame(){
+  clearInterval(gameInterval);clearTimeout(feedbackTimeout);
+  score=0;lives=3;streak=0;bestStreak=0;correctCount=0;wrongCount=0;
+  totalTime=LEVEL.time;timeLeft=totalTime;
+  locked=false;paused=false;
+  $("modeName").textContent=modeInfo[selectedMode].n;
+  $("questionLabel").textContent="REŠI RAČUN";
+  setupPad();updateStats();updateProgress();
+  showScreen("game");
+  nextQuestion();startTimer();
+}
+function nextQuestion(){
+  if(lives<=0||timeLeft<=0)return;
+  currentQuestion=makeQuestion();
+  $("question").innerHTML=currentQuestion.html;
+  $("answer").value="";
+  $("feedback").textContent="";
+  $("checkBtn").disabled=false;
+  locked=false;
+  $("answer").focus();
+}
+function flash(cls){
+  const b=$("questionBox");
+  b.classList.remove("pop","shake");void b.offsetWidth;b.classList.add(cls);
+}
+$("answerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(locked||paused||lives<=0||timeLeft<=0)return;
+  const fb=$("feedback"),u=parseAns($("answer").value);
+  if(!u){fb.textContent="Vpiši veljavno število";fb.className="feedback wrong";return}
+  locked=true;$("checkBtn").disabled=true;
+
+  if(u.n===currentQuestion.ans.n&&u.d===currentQuestion.ans.d){
+    correctCount++;streak++;bestStreak=Math.max(bestStreak,streak);score++;
+    fb.textContent="✓ PRAVILNO! +1 TOČKA";fb.className="feedback correct";
+    playSound("correct");flash("pop");
+    if(streak%5===0){score+=2;fb.textContent="🔥 "+streak+" ZAPORED! BONUS +2 TOČKI!"}
+  }else{
+    wrongCount++;lives--;streak=0;
+    fb.textContent="✕ NAPAČNO! PRAVILEN ODGOVOR: "+currentQuestion.ansText;
+    fb.className="feedback wrong";
+    playSound("wrong");flash("shake");
+  }
+  updateStats();
+  feedbackTimeout=setTimeout(()=>{if(lives<=0)endGame("lives");else nextQuestion()},1100);
+});
+
+function updateStats(){
+  $("score").textContent=score;
+  $("time").textContent=timeLeft;
+  $("streak").textContent=streak+" 🔥";
+  $("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
+}
+function updateProgress(){
+  const bar=$("timerProgress");
+  bar.style.width=Math.max(0,timeLeft/totalTime*100)+"%";
+  bar.style.background=timeLeft<=10?"linear-gradient(90deg,#ff526d,#ff9a76)":"linear-gradient(90deg,var(--accent),var(--accent2))";
+}
+function pauseGame(){
+  if(locked||timeLeft<=0||lives<=0)return;
+  paused=true;clearInterval(gameInterval);showScreen("pause");
+}
+function resumeGame(){
+  paused=false;showScreen("game");startTimer();$("answer").focus();
+}
+function endGame(reason){
+  clearInterval(gameInterval);clearTimeout(feedbackTimeout);
+  locked=true;paused=false;currentQuestion=null;
+  const isRecord=score>getBest();
+  if(isRecord)saveBest(score);
+  $("finalScore").textContent=score;
+  $("correctCount").textContent=correctCount;
+  $("wrongCount").textContent=wrongCount;
+  $("bestStreak").textContent=bestStreak;
+  $("recordMessage").textContent=isRecord?"🏆 NOV OSEBNI REKORD!":"";
+  if(reason==="time"){
+    $("endTitle").textContent="ČAS JE POTEKEL!";$("endIcon").textContent="⏰";
+    $("endDescription").textContent="Poglej svoj rezultat.";
+  }else{
+    $("endTitle").textContent="GAME OVER!";$("endIcon").textContent="💔";
+    $("endDescription").textContent="Izgubil si vsa življenja. Poskusi znova!";
+  }
+  updateBestDisplay();showScreen("end");
+}
+function backToMenu(){
+  clearInterval(gameInterval);clearTimeout(feedbackTimeout);
+  locked=true;paused=false;currentQuestion=null;
+  updateBestDisplay();showScreen("home");
+}
+function goReview(){
+  backToMenu();
+  setTimeout(()=>$("reviewsSection").scrollIntoView({behavior:"smooth"}),60);
+}
+
+/* =====================================================================
+   OCENE IN MNENJA
+   ===================================================================== */
+let pickedStars=0;
+const LS_REVIEWS="mathx_reviews",LS_LAST="mathx_last_review";
+
+function buildStarPicker(){
+  const box=$("starPicker");
+  box.innerHTML="";
+  for(let i=1;i<=5;i++){
+    const b=document.createElement("button");
+    b.type="button";b.textContent="★";b.setAttribute("aria-label",i+" od 5 zvezdic");
+    b.onclick=()=>{pickedStars=i;paintStars()};
+    box.appendChild(b);
+  }
+}
+function paintStars(){
+  [...$("starPicker").children].forEach((b,i)=>b.classList.toggle("on",i<pickedStars));
+}
+function starsText(n){n=Math.round(n);return "★".repeat(n)+"☆".repeat(5-n)}
+function remoteBase(){return REVIEWS_URL.replace(/\/+$/,"")}
+
+async function fetchReviews(){
+  if(REVIEWS_URL){
+    try{
+      const r=await fetch(remoteBase()+'/reviews.json?orderBy=%22%24key%22&limitToLast=50');
+      if(!r.ok)throw new Error("http "+r.status);
+      const o=await r.json();
+      return o?Object.values(o):[];
+    }catch(e){return null}
+  }
+  try{return JSON.parse(localStorage.getItem(LS_REVIEWS)||"[]")}catch(e){return []}
+}
+
+function renderReviews(list){
+  const box=$("revList");
+  box.innerHTML="";
+  if(list===null){
+    $("revAvg").textContent="–";$("revAvgStars").textContent="☆☆☆☆☆";
+    $("revCount").textContent="OCEN NI BILO MOGOČE NALOŽITI";
+    return;
+  }
+  list=list.filter(x=>x&&typeof x.stars==="number").sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(!list.length){
+    $("revAvg").textContent="–";$("revAvgStars").textContent="☆☆☆☆☆";
+    $("revCount").textContent="ŠE NI OCEN";
+    const e=document.createElement("div");e.className="rev-empty";e.textContent="Bodi prvi, ki oceni stran! ⭐";box.appendChild(e);
+    return;
+  }
+  const avg=list.reduce((s,x)=>s+x.stars,0)/list.length;
+  $("revAvg").textContent=avg.toFixed(1).replace(".",",");
+  $("revAvgStars").textContent=starsText(avg);
+  $("revCount").textContent=list.length+(list.length===1?" OCENA":" OCEN");
+  list.forEach(x=>{
+    const item=document.createElement("div");item.className="rev-item";
+    const head=document.createElement("div");head.className="rev-head";
+    const left=document.createElement("div");
+    const nm=document.createElement("div");nm.className="rev-name";nm.textContent=String(x.name||"Anonimno").slice(0,24);
+    const st=document.createElement("div");st.className="stars-static";st.style.fontSize="14px";st.textContent=starsText(x.stars);
+    left.appendChild(nm);left.appendChild(st);
+    const dt=document.createElement("div");dt.className="rev-date";
+    dt.textContent=x.ts?new Date(x.ts).toLocaleDateString("sl-SI"):"";
+    head.appendChild(left);head.appendChild(dt);
+    item.appendChild(head);
+    if(x.text){const t=document.createElement("div");t.className="rev-text";t.textContent=String(x.text).slice(0,300);item.appendChild(t)}
+    box.appendChild(item);
+  });
+}
+async function loadReviews(){renderReviews(await fetchReviews())}
+
+async function submitReview(){
+  const msg=$("revMsg");
+  if(pickedStars<1){msg.textContent="Najprej izberi število zvezdic ⭐";msg.className="rev-msg wrong";return}
+  let last=0;try{last=Number(localStorage.getItem(LS_LAST)||0)}catch(e){}
+  if(Date.now()-last<30000){msg.textContent="Počakaj nekaj sekund pred novo oceno.";msg.className="rev-msg wrong";return}
+  const rev={
+    stars:pickedStars,
+    name:($("revName").value.trim()||"Anonimno").slice(0,24),
+    text:$("revText").value.trim().slice(0,300),
+    ts:Date.now()
+  };
+  $("revSubmit").disabled=true;
+  try{
+    if(REVIEWS_URL){
+      const r=await fetch(remoteBase()+"/reviews.json",{method:"POST",body:JSON.stringify(rev)});
+      if(!r.ok)throw new Error("http "+r.status);
+    }else{
+      let arr=[];try{arr=JSON.parse(localStorage.getItem(LS_REVIEWS)||"[]")}catch(e){}
+      arr.push(rev);localStorage.setItem(LS_REVIEWS,JSON.stringify(arr));
+    }
+    try{localStorage.setItem(LS_LAST,String(Date.now()))}catch(e){}
+    msg.textContent="✓ Hvala za oceno!";msg.className="rev-msg correct";
+    $("revText").value="";pickedStars=0;paintStars();
+    await loadReviews();
+  }catch(e){
+    msg.textContent="✕ Ocene ni bilo mogoče poslati. Poskusi znova.";msg.className="rev-msg wrong";
+  }
+  $("revSubmit").disabled=false;
+}
+
+buildStarPicker();
+$("revNote").textContent=REVIEWS_URL?"":"ℹ️ Skupne ocene še niso vklopljene — trenutno so ocene vidne samo na tej napravi.";
+loadReviews();
+
+buildHome();
+selectMode("add");
+</script>
+</body>
+</html>
