@@ -123,8 +123,154 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 @media(max-width:700px){body{padding:14px 14px 90px}.cards,.stats{grid-template-columns:repeat(2,1fr)}.hero h1{letter-spacing:-2px}}
 @media(max-width:390px){.badge{display:none}.credit{font-size:10px;padding:8px 10px}}
 </style>
+
+<!-- ===================== NASTAVITVE IN TEME ===================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Patrick+Hand&display=swap');
+:root{--panel:#10162a}
+.sx-overlay{position:fixed;inset:0;background:#0009;backdrop-filter:blur(6px);display:none;place-items:center;z-index:50;padding:16px}
+.sx-overlay.open{display:grid;animation:appear .25s ease}
+.sx-panel{width:100%;max-width:460px;max-height:90vh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 20px 60px #0006}
+.sx-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sx-head h3{font-size:20px}
+.sx-x{background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:800}
+.sx-sec{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--muted);margin:22px 0 12px}
+.sx-themes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sx-t{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:var(--glass);text-align:center;transition:.2s}
+.sx-t:hover{transform:translateY(-3px)}
+.sx-t.sel{border-color:var(--accent);box-shadow:0 0 26px -6px var(--accent)}
+.sx-prev{height:62px;display:grid;place-items:center;font-size:28px}
+.sx-t b{display:block;padding:10px;font-size:13px}
+.sx-row{width:100%;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:800;font-size:13px}
+.sx-note{color:var(--muted);font-size:11px;margin-top:16px;line-height:1.6}
+
+html[data-theme="dark"]{--bg:#0e1015;--text:#eef0f6;--muted:#8d93a6;--glass:#ffffff0a;--line:#ffffff17;--panel:#171a22}
+html[data-theme="dark"] .orb,html[data-theme="dark"] .dot,html[data-theme="light"] .dot{display:none}
+html[data-theme="dark"] .logo-icon{box-shadow:none}
+
+html[data-theme="light"]{--bg:#f2f5fc;--text:#171c30;--muted:#5b6482;--glass:#ffffffd9;--line:#1c28501f;--panel:#fff}
+html[data-theme="light"] .orb{opacity:.14}
+
+html[data-theme="kids"]{--bg:linear-gradient(160deg,#fff1c9,#ffd9ec 50%,#d5f1ff);--text:#2d2554;--muted:#7a6f9b;--glass:#ffffffcc;--line:#2d255422;--panel:#fffdf6}
+html[data-theme="kids"] body{font-family:Fredoka,"Comic Sans MS",Arial,sans-serif;background-attachment:fixed}
+html[data-theme="kids"] .orb{opacity:.5}
+html[data-theme="kids"] .o1{background:#ffd23e}
+html[data-theme="kids"] .o2{background:#ff7ac6}
+html[data-theme="kids"] .dot:nth-child(3n){background:#ff7ac6}
+html[data-theme="kids"] .dot:nth-child(3n+1){background:#35b8ff}
+html[data-theme="kids"] .dot:nth-child(3n+2){background:#ffd23e}
+html[data-theme="kids"] .card,html[data-theme="kids"] .grade,html[data-theme="kids"] .stat,html[data-theme="kids"] .question-box,html[data-theme="kids"] .best-box,html[data-theme="kids"] .end-box,html[data-theme="kids"] .pause-box{border-radius:28px;border-width:2px}
+html[data-theme="kids"] .primary,html[data-theme="kids"] .secondary,html[data-theme="kids"] .badge{border-radius:999px}
+html[data-theme="kids"] .logo-icon{border-radius:50%}
+html[data-theme="kids"] .hero h1{letter-spacing:-1px}
+html[data-theme="kids"] .card:hover{transform:translateY(-5px) rotate(-1.5deg)}
+
+html[data-theme="light"] .answer-area input,html[data-theme="kids"] .answer-area input{background:#fff;color:#171c30;border-color:#c8d1ea}
+html[data-theme="light"] .secondary,html[data-theme="kids"] .secondary{color:#33406b;background:#fff}
+html[data-theme="light"] .best-box strong,html[data-theme="kids"] .best-box strong{color:#c98a00}
+html[data-theme="light"] .timer,html[data-theme="kids"] .timer{color:#b57a00}
+html[data-theme="light"] .streak,html[data-theme="kids"] .streak{color:#d9631a}
+html[data-theme="light"] .card,html[data-theme="light"] .grade,html[data-theme="light"] .stat,html[data-theme="light"] .question-box,html[data-theme="light"] .best-box,html[data-theme="light"] .end-box,html[data-theme="light"] .pause-box,
+html[data-theme="kids"] .card,html[data-theme="kids"] .grade,html[data-theme="kids"] .stat,html[data-theme="kids"] .question-box,html[data-theme="kids"] .best-box,html[data-theme="kids"] .end-box,html[data-theme="kids"] .pause-box{box-shadow:0 6px 22px #1c28501a}
+
+/* ---------- popravki berljivosti za svetlo in kids temo ---------- */
+.credit{background:var(--panel)}
+html[data-theme="light"] .rev-text,html[data-theme="kids"] .rev-text{color:var(--text)}
+html[data-theme="light"] .rev-avg,html[data-theme="kids"] .rev-avg{color:#c98a00}
+html[data-theme="light"] .stars-static,html[data-theme="kids"] .stars-static{color:#e0a100}
+html[data-theme="light"] .star-picker button,html[data-theme="kids"] .star-picker button{color:#1c28502e}
+html[data-theme="light"] .star-picker button.on,html[data-theme="kids"] .star-picker button.on{color:#f0a800;text-shadow:none}
+html[data-theme="light"] .rev-form input,html[data-theme="light"] .rev-form textarea,
+html[data-theme="kids"] .rev-form input,html[data-theme="kids"] .rev-form textarea{background:#fff;color:#171c30;border-color:#c8d1ea}
+
+/* ---------- KIDS: zelena tabla kot v učilnici ---------- */
+html[data-theme="kids"] .question-box{
+  position:relative;margin-bottom:40px;
+  background:
+    radial-gradient(ellipse at 22% 18%,#ffffff1f,transparent 55%),
+    radial-gradient(ellipse at 85% 85%,#0000003d,transparent 60%),
+    repeating-linear-gradient(100deg,#ffffff05 0 3px,transparent 3px 9px),
+    linear-gradient(135deg,#2f6d49,#235a3b);
+  background-blend-mode:normal;
+  border:12px solid #a8672c;
+  border-radius:14px;
+  box-shadow:inset 0 0 50px #00000070,inset 0 0 0 3px #00000030,0 16px 26px #0003;
+  color:#f5faf0;
+}
+html[data-theme="kids"] .question-box::after{
+  content:"";position:absolute;left:10%;right:10%;bottom:-24px;height:12px;z-index:1;
+  background:linear-gradient(#c58340,#8a5420);
+  border-radius:0 0 8px 8px;box-shadow:0 4px 8px #0003;
+}
+html[data-theme="kids"] .question-box::before{
+  content:"";position:absolute;right:18%;bottom:-21px;width:36px;height:8px;z-index:2;
+  background:#fdfdf8;border-radius:4px;transform:rotate(-4deg);box-shadow:0 1px 2px #0004;
+}
+html[data-theme="kids"] .question{
+  font-family:"Patrick Hand",Fredoka,cursive;font-weight:400;letter-spacing:2px;
+  color:#f7fbf2;text-shadow:0 0 3px #ffffffaa,2px 2px 0 #00000030;
+}
+html[data-theme="kids"] .question span.op{color:#ffe27a}
+html[data-theme="kids"] .question-label{
+  color:#cfe6cc;font-family:"Patrick Hand",Fredoka,cursive;font-size:14px;letter-spacing:4px;font-weight:400;
+}
+html[data-theme="kids"] .question-box.pop{box-shadow:inset 0 0 50px #00000070,0 0 40px 4px #3ef0a5aa}
+html[data-theme="kids"] .question-box.shake{box-shadow:inset 0 0 50px #00000070,0 0 40px 4px #ff5c7aaa}
+@media(max-width:700px){html[data-theme="kids"] .question-box{border-width:8px}}
+</style>
+
+<!-- ===================== ZAČETNI ZASLON (LOADING) ===================== -->
+<style>
+#splash{
+  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;overflow:hidden;color:#f4f6ff;font-family:Inter,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 18% 14%,#2a3a8a66,transparent 52%),
+    radial-gradient(circle at 82% 88%,#6a2a9a66,transparent 52%),
+    #06080f;
+  transition:opacity .6s ease,visibility .6s;
+}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.sp-sym{position:absolute;bottom:-50px;font-weight:900;color:#fff;opacity:0;user-select:none;pointer-events:none;animation:spRise linear infinite}
+@keyframes spRise{10%{opacity:.13}100%{transform:translateY(-120vh) rotate(30deg);opacity:0}}
+.sp-logo{position:relative;width:92px;height:92px;border-radius:28px;display:grid;place-items:center;font-size:52px;font-weight:900;color:#fff;background:linear-gradient(135deg,#5b8cff,#b06cff);box-shadow:0 0 60px #5b8cffaa;animation:spPulse 1.8s ease-in-out infinite}
+@keyframes spPulse{50%{transform:scale(1.08);box-shadow:0 0 95px #b06cffcc}}
+.sp-title{position:relative;font-size:clamp(38px,9vw,64px);font-weight:900;letter-spacing:2px;margin-top:20px;line-height:1}
+.sp-title span{color:#5b8cff}
+.sp-sub{position:relative;color:#8a96b4;font-size:12px;font-weight:800;letter-spacing:4px;margin-top:12px}
+.sp-slides{position:relative;width:100%;max-width:420px;height:150px;margin-top:26px}
+.sp-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.sp-slide.on{opacity:1;transform:none}
+.sp-ic{font-size:42px;margin-bottom:8px;line-height:1.1}
+.sp-slide b{font-size:19px;font-weight:800}
+.sp-slide span{color:#9aa6c6;font-size:14px;line-height:1.6;margin-top:6px}
+.sp-dots{position:relative;display:flex;gap:7px;margin-top:6px}
+.sp-dot{width:7px;height:7px;border-radius:50%;background:#ffffff2a;transition:.3s}
+.sp-dot.on{background:#5b8cff;width:22px;border-radius:10px}
+.sp-bar{position:relative;width:100%;max-width:360px;height:8px;border-radius:20px;background:#ffffff18;overflow:hidden;margin-top:22px}
+.sp-bar>div{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#5b8cff,#b06cff)}
+.sp-info{position:relative;display:flex;justify-content:space-between;width:100%;max-width:360px;margin-top:10px;font-size:11px;font-weight:800;letter-spacing:2px;color:#8a96b4}
+.sp-skip{position:absolute;top:18px;right:18px;z-index:2;background:#ffffff12;border:1px solid #ffffff22;color:#c8d2ea;padding:9px 15px;border-radius:12px;font-size:12px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .4s}
+.sp-skip.show{opacity:1;pointer-events:auto}
+.sp-credit{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;letter-spacing:3px;color:#606b86}
+@media(prefers-reduced-motion:reduce){.sp-sym{display:none}.sp-logo{animation:none}}
+</style>
 </head>
 <body>
+
+<!-- ZAČETNI ZASLON -->
+<div id="splash">
+  <button class="sp-skip" id="spSkip">Preskoči →</button>
+  <div class="sp-logo">∑</div>
+  <div class="sp-title">MATH<span>X</span></div>
+  <div class="sp-sub">TRAIN YOUR BRAIN</div>
+  <div class="sp-slides" id="spSlides"></div>
+  <div class="sp-dots" id="spDots"></div>
+  <div class="sp-bar"><div id="spFill"></div></div>
+  <div class="sp-info"><span id="spStatus">NALAGAM…</span><span id="spPct">0%</span></div>
+  <div class="sp-credit">CREATOR: NAL KRIŽAN</div>
+</div>
+
 <div class="orb o1"></div><div class="orb o2"></div>
 
 <div class="credit">
@@ -658,6 +804,169 @@ loadReviews();
 
 buildHome();
 selectMode("add");
+</script>
+
+<!-- ===================== NASTAVITVE IN TEME (skript) ===================== -->
+<script>
+(function(){
+const THEMES=[
+ ["galaxy","🌌","Galaxy","linear-gradient(135deg,#06080f,#4a2a8a,#2a4aff)"],
+ ["dark","🌑","Temna","linear-gradient(135deg,#0e1015,#262c3a)"],
+ ["light","☀️","Svetla","linear-gradient(135deg,#f2f5fc,#c9d8ff)"],
+ ["kids","🧸","Kids","linear-gradient(135deg,#ffe8a3,#ff9ecb,#8fd8ff)"]
+];
+const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+/* gumb za nastavitve */
+const btn=document.createElement("button");
+btn.className="iconbtn";btn.id="sxBtn";btn.textContent="⚙️";btn.setAttribute("aria-label","Nastavitve");
+document.querySelector(".hdr").prepend(btn);
+
+/* okno z nastavitvami */
+const ov=document.createElement("div");
+ov.className="sx-overlay";
+ov.innerHTML='<div class="sx-panel"><div class="sx-head"><h3>⚙️ Nastavitve</h3><button class="sx-x" aria-label="Zapri">✕</button></div>'
+ +'<div class="sx-sec">TEMA STRANI</div><div class="sx-themes">'
+ +THEMES.map(t=>'<button class="sx-t" data-t="'+t[0]+'"><div class="sx-prev" style="background:'+t[3]+'">'+t[1]+'</div><b>'+t[2]+'</b></button>').join("")
+ +'</div><div class="sx-sec">ZVOK</div><button class="sx-row" id="sxSound"></button>'
+ +'<div class="sx-sec">PODATKI</div><button class="sx-row" id="sxReset">🗑️ Ponastavi vse rekorde</button>'
+ +'<div class="sx-note">Tema in nastavitve se shranijo v tvojem brskalniku, zato ostanejo tudi po ponovnem odprtju strani.</div></div>';
+document.body.appendChild(ov);
+
+const open=()=>ov.classList.add("open"),close=()=>ov.classList.remove("open");
+btn.onclick=open;
+ov.querySelector(".sx-x").onclick=close;
+ov.addEventListener("click",e=>{if(e.target===ov)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+
+/* tema */
+function applyTheme(t){
+  if(!THEMES.some(x=>x[0]===t))t="galaxy";
+  document.documentElement.setAttribute("data-theme",t);
+  put("mathx_theme",t);
+  ov.querySelectorAll(".sx-t").forEach(b=>b.classList.toggle("sel",b.dataset.t===t));
+}
+ov.querySelectorAll(".sx-t").forEach(b=>b.onclick=()=>applyTheme(b.dataset.t));
+applyTheme(get("mathx_theme","galaxy"));
+
+/* zvok (zapomni si) */
+function syncSound(){
+  $("soundBtn").textContent=soundEnabled?"🔊":"🔇";
+  $("sxSound").textContent=soundEnabled?"🔊 Zvok je VKLOPLJEN (klikni za izklop)":"🔇 Zvok je IZKLOPLJEN (klikni za vklop)";
+}
+soundEnabled=get("mathx_sound","1")==="1";
+const ts=toggleSound;
+window.toggleSound=function(){ts();put("mathx_sound",soundEnabled?"1":"0");syncSound()};
+$("sxSound").onclick=()=>toggleSound();
+syncSound();
+
+/* ponastavitev rekordov (z dvojnim klikom) */
+const rb=$("sxReset");let armed=null;
+rb.onclick=()=>{
+  if(!armed){
+    rb.textContent="⚠️ Si prepričan? Klikni še enkrat";
+    armed=setTimeout(()=>{armed=null;rb.textContent="🗑️ Ponastavi vse rekorde"},3000);
+    return;
+  }
+  clearTimeout(armed);armed=null;
+  try{Object.keys(localStorage).filter(k=>k.indexOf("mathx_best")===0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  updateBestDisplay();
+  rb.textContent="✓ Rekordi so izbrisani";
+  setTimeout(()=>{rb.textContent="🗑️ Ponastavi vse rekorde"},2000);
+};
+})();
+</script>
+
+<!-- ===================== ZAČETNI ZASLON (skript) ===================== -->
+<script>
+(function(){
+const sp=document.getElementById("splash");
+if(!sp)return;
+
+/* Najmanjši čas prikaza (ms) in največji čas, po katerem se zaslon vedno zapre */
+const MIN=3600, MAX=9000;
+
+/* predstavitev, kaj ponuja MathX */
+const SLIDES=[
+  ["➕➖","Seštevanje in odštevanje","Števila do 200, rezultat je lahko tudi negativen."],
+  ["✖️➗","Množenje in deljenje","Hitro računanje do 20 × 20, brez kalkulatorja."],
+  ["ℚ","Racionalna števila","Ulomki, decimalke in negativna števila."],
+  ["🎨","4 teme in zelena tabla","Galaxy, Temna, Svetla in Kids z učilniško tablo."],
+  ["🔥","Streak, življenja in rekordi","Rešuj zaporedoma, zbiraj bonuse in premagaj svoj rekord."],
+  ["⭐","Ocene in mnenja","Oceni stran z zvezdicami in preberi, kaj pravijo drugi."]
+];
+const box=document.getElementById("spSlides"),dots=document.getElementById("spDots");
+SLIDES.forEach((s,i)=>{
+  const d=document.createElement("div");d.className="sp-slide"+(i===0?" on":"");
+  const ic=document.createElement("div");ic.className="sp-ic";ic.textContent=s[0];
+  const b=document.createElement("b");b.textContent=s[1];
+  const p=document.createElement("span");p.textContent=s[2];
+  d.appendChild(ic);d.appendChild(b);d.appendChild(p);box.appendChild(d);
+  const dt=document.createElement("div");dt.className="sp-dot"+(i===0?" on":"");dots.appendChild(dt);
+});
+let idx=0;
+function show(n){
+  const sl=box.children,dt=dots.children;
+  sl[idx].classList.remove("on");dt[idx].classList.remove("on");
+  idx=n%SLIDES.length;
+  sl[idx].classList.add("on");dt[idx].classList.add("on");
+}
+const rot=setInterval(()=>show(idx+1),1700);
+
+/* lebdeči matematični simboli v ozadju */
+const SYMS=["+","−","×","÷","ℚ","∑","%","π","=","√"];
+for(let i=0;i<18;i++){
+  const s=document.createElement("div");s.className="sp-sym";
+  s.textContent=SYMS[ri(0,SYMS.length-1)];
+  s.style.cssText="left:"+ri(0,96)+"%;font-size:"+ri(22,58)+"px;animation-duration:"+ri(9,18)+"s;animation-delay:-"+ri(0,14)+"s";
+  sp.appendChild(s);
+}
+
+/* napredek nalaganja */
+let loaded=document.readyState==="complete";
+window.addEventListener("load",()=>{loaded=true});
+let fontsOk=false;
+try{(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{fontsOk=true})}catch(e){fontsOk=true}
+setTimeout(()=>{fontsOk=true},2500);
+
+const fill=document.getElementById("spFill"),pct=document.getElementById("spPct"),status=document.getElementById("spStatus");
+const t0=performance.now();
+let shown=0,done=false,raf=0;
+
+function finish(){
+  if(done)return;done=true;
+  cancelAnimationFrame(raf);clearInterval(rot);
+  fill.style.width="100%";pct.textContent="100%";status.textContent="PRIPRAVLJENO ✓";
+  sp.classList.add("hide");
+  setTimeout(()=>{if(sp.parentNode)sp.parentNode.removeChild(sp)},800);
+}
+function tick(now){
+  if(done)return;
+  const el=now-t0;
+  const timeP=Math.min(1,el/MIN);
+  const cap=(loaded&&fontsOk)?1:.92;
+  let target=Math.min(timeP,cap);
+  if(el>MAX)target=1;
+  shown+=(target-shown)*.16;
+  if(target>=1&&shown>.995)shown=1;
+  fill.style.width=(shown*100).toFixed(1)+"%";
+  pct.textContent=Math.round(shown*100)+"%";
+  if(shown>.6)status.textContent="SKORAJ PRIPRAVLJENO…";
+  if(shown>=1){
+    status.textContent="PRIPRAVLJENO ✓";
+    setTimeout(finish,250);
+    return;
+  }
+  raf=requestAnimationFrame(tick);
+}
+raf=requestAnimationFrame(tick);
+
+/* gumb za preskok */
+const skip=document.getElementById("spSkip");
+setTimeout(()=>skip.classList.add("show"),1200);
+skip.onclick=finish;
+})();
 </script>
 </body>
 </html>
