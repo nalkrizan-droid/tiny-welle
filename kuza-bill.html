@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kuža Bill — Cozy Village</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+:root{--ink:#574438;--cream:#fff8e9;--pink:#f39bb4;--gold:#e8bd63;--green:#a9d69b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:#b8dba9;user-select:none}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;z-index:3;display:flex;gap:9px;align-items:center}
+#top{top:14px;left:14px;right:14px;justify-content:space-between;pointer-events:none}
+#top>*{pointer-events:auto}
+.chip,.round{border:2px solid #fff9e9;background:#fff8e9eF;box-shadow:0 4px 0 #b88e6470;border-radius:22px;padding:9px 15px;font-weight:700;color:var(--ink);backdrop-filter:blur(8px)}
+#wallet{font-size:17px}#clock{font-size:14px}
+.round{width:46px;height:46px;padding:0;font-size:20px;cursor:pointer}
+#actions{right:14px;bottom:15px;display:flex;flex-direction:column}
+#bark{width:62px;height:62px;font-size:27px}
+#shopHint{position:fixed;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);border:0;border-radius:20px;padding:12px 20px;background:#f39bb4;color:white;font:700 15px Fredoka;box-shadow:0 5px 0 #cf7892;display:none;cursor:pointer;white-space:nowrap}
+#help{position:fixed;z-index:2;bottom:17px;left:15px;font-size:12px;color:#fff;text-shadow:0 1px 4px #38543b;background:#355d3b55;padding:7px 10px;border-radius:12px}
+.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#b9e4ed,#f8e6d7 55%,#c2dfad)}
+#menu{overflow:auto}
+.hero{width:min(760px,100%);text-align:center;padding:clamp(20px,4vw,42px);border:4px solid #fff9e9;border-radius:34px;background:#fff8e9e8;box-shadow:0 16px 45px #604d3326}
+h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:0;color:#8b6146;text-shadow:0 4px #f4d8b8}
+.subtitle{margin:12px 0 22px;color:#987b64;font-weight:600}
+.dogChoices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.dogChoice{border:3px solid #ecd5b8;border-radius:20px;background:#fffdf6;padding:8px 12px;cursor:pointer;font:600 14px Fredoka;color:var(--ink);min-width:105px}
+.dogChoice.selected{border-color:var(--pink);background:#fff0f4;box-shadow:0 0 0 3px #f7cada}
+.dogChoice canvas{display:block;width:75px;height:65px;margin:auto}
+.nameLine{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0}
+input{font:600 16px Fredoka;border:2px solid #e8cfad;border-radius:18px;padding:10px 14px;background:#fffdf7;color:var(--ink);width:170px;outline:none}
+.primary{border:0;border-radius:18px;padding:13px 28px;background:#f39bb4;color:white;font:700 19px Fredoka;box-shadow:0 5px 0 #cf7892;cursor:pointer}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #cf7892}
+#shopOverlay{display:none;background:#273c3377;backdrop-filter:blur(7px)}
+.shopPanel{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff8e9;border:4px solid #fff;border-radius:28px;padding:18px;box-shadow:0 20px 60px #1e2b2240}
+.shopHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.shopHead h2{margin:0;font-size:26px}.close{border:0;border-radius:50%;width:40px;height:40px;background:#f8e6d7;font-size:20px;cursor:pointer}
+.shopIntro{color:#947c68;margin:6px 0 14px}
+.shopBody{display:grid;grid-template-columns:190px 1fr;gap:15px}
+.preview{border-radius:22px;background:radial-gradient(circle at 50% 35%,#fff,#dcefd3);border:2px solid #e7d5b9;display:grid;place-items:center;min-height:220px}
+.preview canvas{width:180px;height:180px}
+.shopTools{min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:0;border-radius:14px;padding:8px 12px;background:#f3e7d4;color:#795f4d;font:600 13px Fredoka;cursor:pointer}
+.tab.active{background:#f39bb4;color:white}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.item{border:2px solid #ead9bf;background:#fffdf7;border-radius:16px;padding:10px 7px;display:flex;gap:5px;flex-direction:column;align-items:center;color:var(--ink);font:600 13px Fredoka;cursor:pointer}
+.item .emoji{font-size:28px}.item small{color:#b17b42;font-size:12px}
+.item.equipped{border-color:#86c58d;background:#eff9ed}
+.shopFoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+#toast{position:fixed;z-index:20;top:76px;left:50%;transform:translateX(-50%);background:#fff8e9;border:2px solid white;border-radius:18px;padding:10px 17px;font-weight:700;box-shadow:0 5px 18px #3a392333;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+@media(max-width:560px){#help{display:none}.shopBody{grid-template-columns:1fr}.preview{min-height:150px}.preview canvas{width:145px;height:145px}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:8px 11px}#clock{display:none}}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas>
+<div id="top" class="hud">
+  <div class="chip" id="wallet">🪙 0</div>
+  <div class="chip" id="clock">☀️ 08:00 · Sončna vas</div>
+  <button class="round" id="music" title="Glasba">🎵</button>
+</div>
+<div id="help">WASD / puščice · klikni za premik · E: trgovina · preslednica: hov! · pozdravi živali</div>
+<div id="actions" class="hud"><button class="round" id="bark" title="Zalajaj">🐾</button></div>
+<button id="shopHint">🛍️ Odpri trgovino</button>
+<div id="toast"></div>
+
+<section class="overlay" id="menu">
+ <div class="hero">
+  <h1>🐾 Kuža Bill</h1>
+  <p class="subtitle">A tiny cozy world for your quiet evenings.</p>
+  <div class="dogChoices" id="dogChoices"></div>
+  <div class="nameLine"><label for="dogName">Ime tvojega kužka</label><input id="dogName" maxlength="14" value="Bill"></div>
+  <button class="primary" id="start">Vstopi v vasico ✨</button>
+  <p style="font-size:12px;color:#a38b75;margin:18px 0 0">Tvoj napredek se samodejno shrani v tej napravi.</p>
+ </div>
+</section>
+
+<section class="overlay" id="shopOverlay">
+ <div class="shopPanel">
+  <div class="shopHead"><h2>🛍️ Cozy trgovinica</h2><button class="close" id="closeShop">✕</button></div>
+  <p class="shopIntro">Najdi svoj najljubši videz. Vse stvari lahko kadarkoli zamenjaš.</p>
+  <div class="shopBody">
+   <div class="preview"><canvas id="preview" width="220" height="220"></canvas></div>
+   <div class="shopTools">
+    <div class="tabs" id="tabs"></div>
+    <div class="items" id="items"></div>
+   </div>
+  </div>
+  <div class="shopFoot"><strong id="shopCoins">🪙 0 kovancev</strong><span style="font-size:12px;color:#987e68">Namig: kovanci se skrivajo po poteh in travnikih.</span></div>
+ </div>
+</section>
+
+<script>
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('world'),ctx=canvas.getContext('2d');
+const W=2400,H=1100,TAU=Math.PI*2;
+const dogs=[
+ {name:'Karamel',body:'#dca66e',muzzle:'#f6dfbd',ear:'#b87949',kind:0},
+ {name:'Snežinka',body:'#fffaf0',muzzle:'#fff',ear:'#e6d8ca',kind:1},
+ {name:'Oreo',body:'#fffaf0',muzzle:'#fff',ear:'#282735',kind:2},
+ {name:'Medo',body:'#93613e',muzzle:'#d9b48c',ear:'#69452f',kind:0}
+];
+const catalog=[
+ {id:'beanie',name:'Pletena kapa',emoji:'🧶',price:18,cat:'Kape',slot:'head',color:'#f18eaa'},
+ {id:'flower',name:'Cvetlični venec',emoji:'🌸',price:26,cat:'Kape',slot:'head',color:'#f4a8c0'},
+ {id:'tophat',name:'Cilinder',emoji:'🎩',price:42,cat:'Kape',slot:'head',color:'#393348'},
+ {id:'wizard',name:'Čarobni klobuk',emoji:'🧙',price:65,cat:'Kape',slot:'head',color:'#7661bb'},
+ {id:'sunglasses',name:'Sončna očala',emoji:'😎',price:32,cat:'Očala',slot:'face'},
+ {id:'roundglasses',name:'Okrogla očala',emoji:'🤓',price:24,cat:'Očala',slot:'face'},
+ {id:'heartglasses',name:'Srčkasta očala',emoji:'💗',price:38,cat:'Očala',slot:'face'},
+ {id:'redcollar',name:'Rdeča ovratnica',emoji:'🔴',price:20,cat:'Ovratnice',slot:'neck',color:'#e85d70'},
+ {id:'bluecollar',name:'Modra ovratnica',emoji:'🔵',price:20,cat:'Ovratnice',slot:'neck',color:'#68a9d8'},
+ {id:'flowercollar',name:'Cvetlična ovratnica',emoji:'🌼',price:35,cat:'Ovratnice',slot:'neck',color:'#e9a6bf'},
+ {id:'scarf',name:'Mehak šal',emoji:'🧣',price:28,cat:'Ovratnice',slot:'neck',color:'#df6d70'},
+ {id:'bow',name:'Metuljček',emoji:'🎀',price:22,cat:'Ovratnice',slot:'neck',color:'#f18eaa'}
+];
+const defaults={name:'Bill',dog:0,coins:0,owned:[],equipped:{head:null,face:null,neck:null},x:300,y:540};
+let saveData={...defaults};
+try{const old=JSON.parse(localStorage.getItem('kuzabill_cozy_v2')||localStorage.getItem('kuzabill')||'null');if(old&&typeof old==='object')saveData={...defaults,...old,equipped:{...defaults.equipped,...(old.equipped||old.eq||{})}};}catch(e){}
+saveData.coins=Math.max(0,Number(saveData.coins)||0);saveData.owned=Array.isArray(saveData.owned)?saveData.owned:[];
+function save(){try{localStorage.setItem('kuzabill_cozy_v2',JSON.stringify(saveData));}catch(e){toast('Shranjevanje ni na voljo v tem načinu brskalnika.');}}
+let selectedDog=Number(saveData.dog)||0,playing=false,shopOpen=false,tab='Kape',musicOn=true;
+let vw=innerWidth,vh=innerHeight,dpr=1,camera={x:0,y:0},time=8.1,elapsed=0,last=0;
+const dog={x:Math.min(W-50,Math.max(50,saveData.x||300)),y:Math.min(H-50,Math.max(50,saveData.y||540)),dir:1,moving:false,bark:0};
+const keys={},particles=[],flowers=[],trees=[],coins=[],fireflies=[],critters=[],butterflies=[],decor=[];
+let target=null,nearShop=false,toastTimer=0,audio=null,oscGain=null,musicLoop=null,musicStep=0;
+const shopBuilding={x:1110,y:355,w:190,h:150};
+const obstacles=[{x:shopBuilding.x,y:shopBuilding.y+38,w:shopBuilding.w,h:shopBuilding.h-25},
+ {x:400,y:140,w:150,h:115},{x:1770,y:160,w:170,h:130},{x:1810,y:720,w:150,h:115}];
+const pond={x:690,y:760,r:108};
+function resize(){dpr=Math.min(2,devicePixelRatio||1);vw=innerWidth;vh=innerHeight;canvas.width=vw*dpr;canvas.height=vh*dpr;canvas.style.width=vw+'px';canvas.style.height=vh+'px';}
+addEventListener('resize',resize);resize();
+function rand(a,b){return a+Math.random()*(b-a)}
+function collides(x,y,r=12){if(x<r||y<r||x>W-r||y>H-r)return true;if(Math.hypot(x-pond.x,y-pond.y)<pond.r+r)return true;return obstacles.some(o=>x+r>o.x&&x-r<o.x+o.w&&y+r>o.y&&y-r<o.y+o.h);}
+function freeSpot(){for(let i=0;i<100;i++){let x=rand(45,W-45),y=rand(55,H-55);if(!collides(x,y,18)&&Math.hypot(x-shopBuilding.x-90,y-shopBuilding.y-90)>140)return{x,y};}return{x:rand(100,W-100),y:rand(100,H-100)};}
+for(let i=0;i<520;i++){let p=freeSpot();flowers.push({...p,c:['#ffb2c7','#fff5d5','#d8b9ff','#f4a66e'][i%4],s:rand(1.5,3.3)});}
+for(let i=0;i<42;i++){let p=freeSpot();if(Math.hypot(p.x-pond.x,p.y-pond.y)>150)trees.push({...p,r:rand(22,31),tone:i%3});}
+for(let i=0;i<34;i++){let p=freeSpot();coins.push({...p,active:true,phase:rand(0,6),respawn:0});}
+for(let i=0;i<45;i++){let p=freeSpot();fireflies.push({...p,phase:rand(0,6),speed:rand(8,20)});}
+for(let i=0;i<9;i++){let p=freeSpot();critters.push({...p,ox:p.x,oy:p.y,dir:rand(0,6),speed:rand(10,22),wait:rand(0,3),kind:i%3});}
+for(let i=0;i<22;i++){let p=freeSpot();butterflies.push({...p,phase:rand(0,6),speed:rand(10,25),color:['#ff9fbd','#ffe18b','#bda8ff'][i%3]});}
+for(let i=0;i<14;i++){let p=freeSpot();decor.push({...p,kind:i%4});}
+let weather='clear',weatherTimer=95,raindrops=[];
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100);}
+function drawDog(c,x,y,scale=1,dir=1,anim=0,preview=false){
+ const A=dogs[selectedDog];c.save();c.translate(x,y);c.scale(scale*dir,scale);
+ const bob=Math.sin(anim*10)*(preview?1.5:dog.moving?2.2:0.8);
+ c.fillStyle='#473d3526';c.beginPath();c.ellipse(0,5,28,8,0,0,TAU);c.fill();
+ c.translate(0,bob);
+ // tail
+ c.strokeStyle=A.ear;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(-22,-25);c.quadraticCurveTo(-40,-39+Math.sin(anim*8)*4,-38,-24);c.stroke();
+ // legs
+ for(let i=0;i<4;i++){let xx=-16+(i%2)*27,off=(dog.moving||preview)?Math.sin(anim*12+i*Math.PI)*3:0;c.fillStyle=A.body;c.beginPath();c.roundRect(xx-4,-12+off,9,17,4);c.fill();}
+ // body and head
+ c.fillStyle=A.body;c.beginPath();c.ellipse(0,-25,27,17,0,0,TAU);c.fill();
+ c.fillStyle=A.muzzle;c.beginPath();c.ellipse(4,-17,16,8,0,0,TAU);c.fill();
+ c.save();c.translate(17,-43);
+ c.fillStyle=A.ear;c.beginPath();if(A.kind===1){c.moveTo(-9,-5);c.lineTo(-14,-24);c.lineTo(-1,-12);c.fill();}else{c.ellipse(-10,1,7,12,-.25,0,TAU);c.fill();}
+ c.fillStyle=A.body;c.beginPath();c.arc(0,0,15,0,TAU);c.fill();
+ if(selectedDog===2){c.fillStyle='#292735';c.beginPath();c.ellipse(5,-6,8,8,0,0,TAU);c.fill();}
+ c.fillStyle=A.muzzle;c.beginPath();c.ellipse(9,6,9,7,0,0,TAU);c.fill();
+ c.fillStyle='#382a28';c.beginPath();c.arc(17,3,3,0,TAU);c.fill();
+ c.fillStyle='#30272a';c.beginPath();c.arc(5,-4,2.4,0,TAU);c.fill();c.fillStyle='white';c.beginPath();c.arc(5.7,-4.8,.8,0,TAU);c.fill();
+ c.strokeStyle='#79594a';c.lineWidth=1.5;c.beginPath();c.arc(11,7,4,.2,1.3);c.stroke();
+ const eq=saveData.equipped;
+ if(eq.face){c.strokeStyle=eq.face==='sunglasses'?'#25252a':'#765747';c.lineWidth=2.4;c.beginPath();c.arc(2,-3,5,0,TAU);c.arc(12,-3,5,0,TAU);c.moveTo(7,-3);c.lineTo(7,-3);c.stroke();if(eq.face==='sunglasses'){c.fillStyle='#30323c';c.fillRect(-3,-8,10,9);c.fillRect(7,-8,10,9);}}
+ if(eq.head){c.save();c.translate(0,-12);const id=eq.head;if(id==='beanie'){c.fillStyle='#f18eaa';c.beginPath();c.arc(0,0,13,Math.PI,TAU);c.fill();c.fillRect(-13,-1,26,4);c.beginPath();c.arc(0,-14,3,0,TAU);c.fill();}else if(id==='flower'){for(let i=0;i<6;i++){let a=Math.PI+i*.63;c.fillStyle=['#ff9fbd','#fff','#ffd66b'][i%3];c.beginPath();c.arc(Math.cos(a)*12,Math.sin(a)*8,3.5,0,TAU);c.fill();}}else if(id==='tophat'){c.fillStyle='#393348';c.fillRect(-13,-7,26,4);c.fillRect(-8,-27,16,21);c.fillStyle='#f39bb4';c.fillRect(-8,-11,16,4);}else{c.fillStyle='#7661bb';c.beginPath();c.moveTo(-13,-6);c.lineTo(12,-6);c.lineTo(3,-34);c.closePath();c.fill();c.fillRect(-15,-7,30,4);c.fillStyle='#f7d36b';c.beginPath();c.arc(1,-17,2.5,0,TAU);c.fill();}c.restore();}
+ c.restore();
+ if(eq.neck){const item=catalog.find(i=>i.id===eq.neck);c.fillStyle=item?.color||'#e85d70';c.beginPath();c.roundRect(7,-34,19,6,3);c.fill();if(eq.neck==='scarf'){c.fillRect(19,-30,6,15);}else if(eq.neck==='bow'){c.fillStyle='#f18eaa';c.beginPath();c.moveTo(18,-30);c.lineTo(11,-35);c.lineTo(11,-25);c.fill();c.beginPath();c.moveTo(18,-30);c.lineTo(26,-35);c.lineTo(26,-25);c.fill();}else{c.fillStyle='#f9d56e';c.beginPath();c.arc(18,-26,3.5,0,TAU);c.fill();}}
+ c.restore();c.restore();
+}
+function drawTree(t){ctx.fillStyle='#9a6a4b';ctx.fillRect(t.x-5,t.y-3,10,24);let colors=[['#6da878','#80bd83','#94c98f'],['#80ad86','#a0c68e','#b3d59b'],['#6c9e7a','#7eb78b','#91c89a']][t.tone];for(let i=0;i<3;i++){ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(t.x+(i-1)*13,t.y-18-(i===1?13:0),t.r*(i===1?1:.82),0,TAU);ctx.fill();}}
+function worldDraw(){
+ const night=(Math.cos((time/24)*TAU-Math.PI/2)+1)/2;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#9fd08f';ctx.fillRect(0,0,vw,vh);
+ const scale=Math.max(.78,Math.min(1.25,vh/700)),viewW=vw/scale,viewH=vh/scale;
+ camera.x+=(Math.max(0,Math.min(W-viewW,dog.x-viewW/2))-camera.x)*.09;
+ camera.y+=(Math.max(0,Math.min(H-viewH,dog.y-viewH/2))-camera.y)*.09;
+ ctx.scale(scale,scale);ctx.translate(-camera.x,-camera.y);
+ const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#b9dda5');grad.addColorStop(1,'#a4d18e');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ // winding paths
+ ctx.strokeStyle='#e7d5b2';ctx.lineWidth=100;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-30,565);ctx.bezierCurveTo(450,480,750,640,1130,540);ctx.bezierCurveTo(1540,420,1900,600,2440,485);ctx.stroke();
+ ctx.strokeStyle='#f5e9d1';ctx.lineWidth=86;ctx.stroke();
+ // flowers
+ for(const f of flowers){ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.s,0,TAU);ctx.fill();ctx.fillStyle='#f7d66e';ctx.beginPath();ctx.arc(f.x,f.y,1.2,0,TAU);ctx.fill();}
+ // pond
+ ctx.fillStyle='#d5c49e';ctx.beginPath();ctx.arc(pond.x,pond.y,pond.r+9,0,TAU);ctx.fill();ctx.fillStyle='#78c5d8';ctx.beginPath();ctx.arc(pond.x,pond.y,pond.r,0,TAU);ctx.fill();ctx.fillStyle='#b4e5e8';ctx.beginPath();ctx.ellipse(pond.x-28,pond.y-35,40,13,-.3,0,TAU);ctx.fill();
+ for(let i=0;i<7;i++){let a=i*.9;ctx.fillStyle='#65a878';ctx.beginPath();ctx.arc(pond.x+Math.cos(a)*85,pond.y+Math.sin(a)*85,9,0,TAU);ctx.fill();}
+ // buildings
+ drawHouse(400,140,150,115,'#df8b79','#fff0d6');drawHouse(1770,160,170,130,'#a98ac8','#fff0e8');drawHouse(1810,720,150,115,'#75a9c5','#f2f0db');
+ drawHouse(shopBuilding.x,shopBuilding.y,shopBuilding.w,shopBuilding.h,'#e99b9d','#fff0d9',true);
+ // trees and dog
+ trees.sort((a,b)=>a.y-b.y);for(const t of trees)drawTree(t);
+ for(const c of coins){if(!c.active)continue;let yy=c.y+Math.sin(elapsed*3+c.phase)*4;ctx.fillStyle='#d69b32';ctx.beginPath();ctx.ellipse(c.x,yy,7,9,0,0,TAU);ctx.fill();ctx.fillStyle='#ffe17b';ctx.beginPath();ctx.ellipse(c.x-2,yy-3,2,3,0,0,TAU);ctx.fill();}
+ drawDog(ctx,dog.x,dog.y,1.15,dog.dir,elapsed);
+ // name
+ ctx.font='700 14px Fredoka';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='#745b4c';ctx.lineWidth=3;ctx.strokeText(saveData.name,dog.x,dog.y-76);ctx.fillText(saveData.name,dog.x,dog.y-76);
+ // fireflies at night
+ if(night>.25){for(const f of fireflies){let alpha=night*(.4+.6*Math.sin(elapsed*2+f.phase));ctx.globalAlpha=alpha;ctx.fillStyle='#ffe9a1';ctx.beginPath();ctx.arc(f.x+Math.sin(elapsed+f.phase)*8,f.y+Math.cos(elapsed*.8+f.phase)*6,2.5,0,TAU);ctx.fill();ctx.globalAlpha=1;}}
+ for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.font='20px serif';ctx.fillText(p.text,p.x,p.y);ctx.globalAlpha=1;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(night>.02){ctx.fillStyle=`rgba(26,35,75,${night*.48})`;ctx.fillRect(0,0,vw,vh);}
+ // warm cozy glow at night
+ if(weather==='rain'){ctx.strokeStyle='rgba(220,240,255,.48)';ctx.lineWidth=1;for(const r of raindrops){ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-4,r.y+12);ctx.stroke();}}
+ if(night>.2){let glow=ctx.createRadialGradient(vw*.5,vh*.55,20,vw*.5,vh*.55,Math.max(vw,vh)*.7);glow.addColorStop(0,'rgba(255,195,120,0)');glow.addColorStop(1,`rgba(20,27,62,${night*.22})`);ctx.fillStyle=glow;ctx.fillRect(0,0,vw,vh);}
+}
+function drawHouse(x,y,w,h,roof,wall,isShop=false){ctx.fillStyle='#00000018';ctx.beginPath();ctx.ellipse(x+w/2+8,y+h+8,w*.65,12,0,0,TAU);ctx.fill();ctx.fillStyle=wall;ctx.beginPath();ctx.roundRect(x,y+30,w,h-30,9);ctx.fill();ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-12,y+42);ctx.lineTo(x+w/2,y-14);ctx.lineTo(x+w+12,y+42);ctx.closePath();ctx.fill();ctx.fillStyle='#9b7153';ctx.beginPath();ctx.roundRect(x+w/2-13,y+h-38,26,38,5);ctx.fill();for(let i=0;i<2;i++){ctx.fillStyle='#b9e5ed';ctx.fillRect(x+20+i*(w-62),y+53,27,23);ctx.strokeStyle='white';ctx.lineWidth=2;ctx.strokeRect(x+20+i*(w-62),y+53,27,23);}if(isShop){ctx.fillStyle='#fff4d8';ctx.beginPath();ctx.roundRect(x+w/2-58,y+10,116,24,7);ctx.fill();ctx.fillStyle='#79553f';ctx.font='700 13px Fredoka';ctx.textAlign='center';ctx.fillText('✦ COZY SHOP ✦',x+w/2,y+27);}}
+function update(dt){
+ elapsed+=dt;time=(time+dt/85)%24; // full day/night cycle in about 34 minutes
+ let ix=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),iy=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0);
+ if(shopOpen){ix=iy=0;target=null;}
+ if(ix||iy)target=null;
+ if(!ix&&!iy&&target){let dx=target.x-dog.x,dy=target.y-dog.y,dist=Math.hypot(dx,dy);if(dist>7){ix=dx/dist;iy=dy/dist;}else target=null;}
+ const len=Math.hypot(ix,iy);dog.moving=len>0;
+ if(len){let ox=dog.x,oy=dog.y,speed=keys.ShiftLeft?205:145;dog.x+=ix/len*speed*dt;dog.y+=iy/len*speed*dt;if(collides(dog.x,dog.y)){dog.x=ox;dog.y=oy;}if(Math.abs(ix)>.1)dog.dir=ix>0?1:-1;}
+ dog.bark=Math.max(0,dog.bark-dt);
+ for(const a of critters){if(Math.hypot(a.x-dog.x,a.y-dog.y)<42&&Math.random()<dt*.55){particles.push({x:a.x,y:a.y-22,text:a.kind===1?'🐾':'💛',life:1});}}
+ for(const c of coins){if(!c.active){c.respawn-=dt;if(c.respawn<=0){Object.assign(c,freeSpot());c.active=true;}continue;}if(Math.hypot(c.x-dog.x,c.y-dog.y)<27){c.active=false;c.respawn=8;saveData.coins++;$('wallet').textContent='🪙 '+saveData.coins;particles.push({x:c.x,y:c.y,text:'+1',life:1});playTone(820,.09);save();}}
+ for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.y-=30*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
+ for(const a of critters){a.wait-=dt;if(a.wait<=0){a.dir+=rand(-1.5,1.5);a.wait=rand(1,4);}let nx=a.x+Math.cos(a.dir)*a.speed*dt,ny=a.y+Math.sin(a.dir)*a.speed*dt;if(!collides(nx,ny,13)){a.x=nx;a.y=ny;}else a.dir+=Math.PI*rand(.5,1.5);}
+ for(const b of butterflies){b.x+=Math.sin(elapsed*1.1+b.phase)*b.speed*dt;b.y+=Math.cos(elapsed*.9+b.phase)*b.speed*.55*dt;}
+ weatherTimer-=dt;if(weatherTimer<=0){weather=['clear','clear','rain','clear'][Math.floor(Math.random()*4)];weatherTimer=rand(75,150);if(weather==='rain')toast('🌧️ Začelo je rahlo deževati...');}
+ if(weather==='rain'){for(let i=0;i<5;i++)raindrops.push({x:rand(0,vw),y:rand(-20,vh),v:rand(280,420)});for(let i=raindrops.length-1;i>=0;i--){let r=raindrops[i];r.y+=r.v*dt;if(r.y>vh)raindrops.splice(i,1);}}
+ nearShop=Math.abs(dog.x-(shopBuilding.x+shopBuilding.w/2))<180&&Math.abs(dog.y-(shopBuilding.y+shopBuilding.h/2))<160;
+ $('shopHint').style.display=nearShop&&!shopOpen?'block':'none';
+ const hour=Math.floor(time),minute=Math.floor((time-hour)*60),isNight=hour<6||hour>=19;
+ $('clock').textContent=(isNight?'🌙':'☀️')+' '+String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')+' · '+(weather==='rain'?'Dežuje':isNight?'Mirna noč':'Sončna vas');
+ if(Math.random()<dt*.8&&isNight){let p={x:dog.x+rand(-40,40),y:dog.y+rand(-35,35),text:'✨',life:1};particles.push(p);}
+}
+function loop(ts){requestAnimationFrame(loop);let dt=Math.min(.04,(ts-last)/1000||0);last=ts;if(playing){update(dt);worldDraw();if(shopOpen)drawPreview();}else{worldDraw();}}
+function drawPreview(){let c=$('preview').getContext('2d');c.clearRect(0,0,220,220);drawDog(c,110,170,3.2,1,elapsed,true);}
+function startAudio(){if(audio)return;try{audio=new(window.AudioContext||window.webkitAudioContext)();oscGain=audio.createGain();oscGain.gain.value=.8;oscGain.connect(audio.destination);musicLoop=setInterval(()=>{if(!musicOn||!audio)return;const scale=[261.63,329.63,392,440,392,329.63,293.66,349.23];const notes=[scale[musicStep%8],scale[(musicStep+2)%8]];notes.forEach((freq,i)=>{let o=audio.createOscillator(),g=audio.createGain();o.type=i?'sine':'triangle';o.frequency.value=freq/2;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.linearRampToValueAtTime(i?.012:.018,audio.currentTime+.12);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+1.25);o.connect(g);g.connect(oscGain);o.start();o.stop(audio.currentTime+1.3);});musicStep++;},850);}catch(e){}}
+function playTone(freq,duration){if(!audio||!musicOn)return;try{let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch(e){}}
+function bark(){dog.bark=1;for(let i=0;i<3;i++)particles.push({x:dog.x+rand(-15,15),y:dog.y-55,text:'💗',life:1});playTone(260,.12);setTimeout(()=>playTone(190,.12),110);}
+function openShop(){if(!nearShop&&!shopOpen){toast('Pridi bližje trgovinici!');return;}shopOpen=true;target=null;$('shopOverlay').style.display='flex';renderShop();drawPreview();}
+function closeShop(){shopOpen=false;$('shopOverlay').style.display='none';}
+function renderShop(){
+ $('shopCoins').textContent='🪙 '+saveData.coins+' kovancev';
+ const cats=['Kape','Očala','Ovratnice'];$('tabs').innerHTML='';
+ cats.forEach(cat=>{let b=document.createElement('button');b.className='tab'+(tab===cat?' active':'');b.textContent=cat;b.onclick=()=>{tab=cat;renderShop();};$('tabs').appendChild(b);});
+ const list=$('items');list.innerHTML='';
+ catalog.filter(a=>a.cat===tab).forEach(item=>{
+  const owned=saveData.owned.includes(item.id),equipped=saveData.equipped[item.slot]===item.id;
+  let b=document.createElement('button');b.className='item'+(equipped?' equipped':'');
+  b.innerHTML=`<span class="emoji">${item.emoji}</span><strong>${item.name}</strong><small>${equipped?'✓ Oblečeno':owned?'Obleci':'🪙 '+item.price}</small>`;
+  b.onclick=()=>{if(equipped){saveData.equipped[item.slot]=null;}else if(owned){saveData.equipped[item.slot]=item.id;}else if(saveData.coins>=item.price){saveData.coins-=item.price;saveData.owned.push(item.id);saveData.equipped[item.slot]=item.id;playTone(660,.1);setTimeout(()=>playTone(880,.14),90);}else{toast('Zbiraj še nekaj kovancev 🪙');return;}save();renderShop();drawPreview();$('wallet').textContent='🪙 '+saveData.coins;};
+  list.appendChild(b);
+ });
+}
+dogs.forEach((d,i)=>{let b=document.createElement('button');b.className='dogChoice'+(i===selectedDog?' selected':'');let cv=document.createElement('canvas');cv.width=150;cv.height=120;b.appendChild(cv);let label=document.createElement('span');label.textContent=d.name;b.appendChild(label);drawDog(cv.getContext('2d'),75,94,.95,1,1,true);b.onclick=()=>{selectedDog=i;saveData.dog=i;document.querySelectorAll('.dogChoice').forEach((el,j)=>el.classList.toggle('selected',j===i));save();};$('dogChoices').appendChild(b);});
+$('dogName').value=saveData.name||'Bill';
+$('start').onclick=()=>{saveData.name=$('dogName').value.trim().slice(0,14)||'Bill';saveData.dog=selectedDog;saveData.x=dog.x;saveData.y=dog.y;save();$('menu').style.display='none';playing=true;startAudio();toast('Dobrodošel v svojem cozy svetu, '+saveData.name+'! 🐾');};
+$('shopHint').onclick=openShop;$('closeShop').onclick=closeShop;
+$('bark').onclick=bark;$('music').onclick=()=>{musicOn=!musicOn;$('music').textContent=musicOn?'🎵':'🔇';toast(musicOn?'Glasba vključena':'Glasba izključena');};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!playing)return;if(e.code==='Space'&&!e.repeat&&!shopOpen)bark();if(e.code==='KeyE'&&!e.repeat)openShop();if(e.code==='Escape'&&shopOpen)closeShop();});
+addEventListener('keyup',e=>keys[e.code]=false);
+canvas.addEventListener('pointerdown',e=>{if(!playing||shopOpen)return;let scale=Math.max(.78,Math.min(1.25,vh/700));target={x:camera.x+e.clientX/scale,y:camera.y+e.clientY/scale};});
+addEventListener('beforeunload',()=>{saveData.x=dog.x;saveData.y=dog.y;save();});
+setInterval(()=>{if(playing){saveData.x=dog.x;saveData.y=dog.y;save();}},5000);
+$('wallet').textContent='🪙 '+saveData.coins;
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
