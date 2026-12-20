@@ -2,662 +2,267 @@
 <html lang="sl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MathX Ultimate</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kuža Bill — Cozy Village</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
-:root{--bg:#06080f;--accent:#5b8cff;--accent2:#b06cff;--text:#f4f6ff;--muted:#8a96b4;--glass:#ffffff0d;--line:#ffffff1a;--green:#3ef0a5;--red:#ff5c7a;--gold:#ffd47d}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;padding:24px 24px 90px;display:flex;justify-content:center;overflow-x:hidden}
-button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
-.orb{position:fixed;border-radius:50%;filter:blur(120px);opacity:.4;z-index:-2;transition:background 1s;animation:drift 16s ease-in-out infinite}
-.o1{width:540px;height:540px;background:var(--accent);top:-180px;left:-160px}
-.o2{width:500px;height:500px;background:var(--accent2);bottom:-180px;right:-160px;animation-delay:-8s}
-@keyframes drift{50%{transform:translate(80px,60px) scale(1.15)}}
-.dot{position:fixed;bottom:-20px;border-radius:50%;background:#fff;opacity:0;z-index:-1;animation:rise linear infinite}
-@keyframes rise{10%{opacity:.35}100%{transform:translateY(-110vh);opacity:0}}
-.app{width:100%;max-width:880px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:27px;font-weight:900;box-shadow:0 0 35px var(--accent)}
-.logo h2{font-size:25px;font-weight:900;letter-spacing:1px}.logo h2 span{color:var(--accent)}
-.hdr{display:flex;gap:10px;align-items:center}
-.iconbtn{background:var(--glass);border:1px solid var(--line);padding:10px 14px;border-radius:13px}
-.badge{padding:9px 14px;border-radius:30px;border:1px solid var(--accent);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px}
-.screen{display:none;animation:appear .4s ease}.screen.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero{text-align:center;margin-bottom:34px}
-.tag{display:inline-block;background:var(--glass);border:1px solid var(--line);padding:9px 18px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:20px}
-.hero h1{font-size:clamp(42px,9vw,80px);line-height:1;font-weight:900;letter-spacing:-4px}
-.grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-@keyframes shine{to{background-position:200%}}
-.hero p{color:var(--muted);margin-top:18px;font-size:15px;line-height:1.8}
-.section-title{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--muted);margin:26px 0 14px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.card{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px 12px;text-align:center;transition:.3s;backdrop-filter:blur(14px)}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,var(--c),transparent 70%);opacity:0;transition:.3s}
-.card:hover{transform:translateY(-5px)}.card:hover::before{opacity:.25}
-.card.selected{border-color:var(--c);box-shadow:0 0 38px -5px var(--c)}.card.selected::before{opacity:.35}
-.card>*{position:relative}
-.card-icon{font-size:38px;margin-bottom:10px;font-weight:900;color:var(--c)}
-.card h3{font-size:15px;margin-bottom:5px}.card p{font-size:11px;color:var(--muted)}
-.hint{display:none;margin-top:12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:var(--muted);font-size:12px;line-height:1.7}
-.hint.show{display:block}
-.best-box{margin-top:26px;padding:19px 22px;border:1px solid var(--line);background:var(--glass);border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.best-box span{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:1px}
-.best-box strong{color:var(--gold);font-size:30px}
-.primary{width:100%;max-width:440px;display:block;margin:24px auto 0;padding:19px;border:0;border-radius:16px;background:linear-gradient(100deg,var(--accent),var(--accent2));color:#fff;font-weight:900;font-size:14px;letter-spacing:2px;box-shadow:0 10px 35px -5px var(--accent);transition:.25s}
-.primary:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.12)}
-.primary:disabled{opacity:.5;cursor:default;transform:none}
-.secondary{background:var(--glass);border:1px solid var(--line);padding:11px 17px;border-radius:12px;font-size:12px;font-weight:800;color:#c8d2ea}
-.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-.game-label{background:var(--glass);border:1px solid var(--accent);color:var(--accent);padding:10px 16px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px;text-align:center}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.stat{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.stat small{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px}
-.stat strong{display:block;font-size:25px;margin-top:6px}
-.points{color:var(--accent)}.timer{color:#ffd27b}.streak{color:#ffa860}.lives{font-size:19px!important;letter-spacing:2px}
-.bar{height:8px;border-radius:20px;background:#ffffff14;overflow:hidden;margin-bottom:20px}
-.bar>div{width:100%;height:100%;border-radius:20px;transition:width .3s linear}
-.question-box{text-align:center;padding:40px 12px;border-radius:28px;background:radial-gradient(circle at 50% 0%,var(--accent),transparent 75%),var(--glass);background-blend-mode:soft-light;border:1px solid var(--line);transition:box-shadow .3s}
-.question-box.pop{animation:pop .4s;box-shadow:0 0 50px -5px var(--green)}
-.question-box.shake{animation:shake .4s;box-shadow:0 0 50px -5px var(--red)}
-@keyframes pop{50%{transform:scale(1.03)}}
-@keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
-.question-label{font-size:11px;color:var(--muted);letter-spacing:3px;font-weight:800;margin-bottom:20px}
-.question{font-size:clamp(30px,7.5vw,68px);font-weight:900;letter-spacing:-1px;overflow-wrap:anywhere}
-.question span.op{color:var(--accent)}
-.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.62em;line-height:1.1;margin:0 .08em}
-.frac i{font-style:normal;padding:0 .2em}
-.frac i:first-child{border-bottom:.07em solid currentColor}
-.answer-area{max-width:420px;margin:22px auto}
-.answer-area input{width:100%;padding:18px;background:#0a0f1ecc;color:#fff;border:2px solid #ffffff22;border-radius:16px;outline:none;text-align:center;font-size:26px;font-weight:800}
-.answer-area input:focus{border-color:var(--accent);box-shadow:0 0 28px -4px var(--accent)}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-.pad button{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:20px;font-weight:800;transition:.15s}
-.pad button:hover{background:#ffffff1c}.pad button:active{transform:scale(.93)}
-.pad .del{color:var(--red)}.pad .ok{background:linear-gradient(100deg,var(--accent),var(--accent2));border:0}
-.pad.extra button{color:var(--accent)}
-.feedback{min-height:30px;text-align:center;margin-top:14px;font-size:13px;font-weight:800}
-.correct{color:var(--green)}.wrong{color:var(--red)}
-.pause-box,.end-box{text-align:center;background:var(--glass);border:1px solid var(--line);padding:52px 24px;border-radius:28px}
-.big-icon{font-size:62px;margin-bottom:16px}
-.pause-box h1,.end-box h1{font-size:36px;margin-bottom:12px}
-.pause-box p,.end-box p{color:var(--muted);line-height:1.8}
-.result-number{font-size:76px;font-weight:900;margin:20px 0 4px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.new-record{color:#ffd27b;font-size:14px;font-weight:900;margin-top:12px}
-.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
-.result-stat{background:#ffffff0a;border:1px solid var(--line);padding:16px 8px;border-radius:16px}
-.result-stat strong{display:block;font-size:24px}
-.result-stat small{display:block;color:var(--muted);margin-top:7px;font-size:10px;letter-spacing:1px}
-
-/* ---------- ocene in mnenja ---------- */
-.reviews{margin-top:34px}
-.rev-summary{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
-.rev-avg{font-size:44px;font-weight:900;color:var(--gold);line-height:1}
-.rev-count{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:1px}
-.stars-static{color:var(--gold);font-size:18px;letter-spacing:2px}
-.rev-form{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(12px)}
-.rev-form h3{font-size:15px;margin-bottom:12px}
-.star-picker{display:flex;gap:6px;margin-bottom:14px}
-.star-picker button{background:none;border:0;font-size:38px;line-height:1;color:#ffffff30;transition:.15s;padding:2px}
-.star-picker button.on{color:var(--gold);text-shadow:0 0 18px var(--gold)}
-.star-picker button:hover{transform:scale(1.15)}
-.rev-form input,.rev-form textarea{width:100%;background:#0a0f1ecc;color:#fff;border:1px solid #ffffff22;border-radius:12px;padding:12px 14px;outline:none;margin-bottom:10px;font-size:14px}
-.rev-form textarea{min-height:84px;resize:vertical}
-.rev-form input:focus,.rev-form textarea:focus{border-color:var(--accent)}
-.rev-msg{min-height:20px;font-size:12px;font-weight:800;margin-top:8px}
-.rev-note{color:var(--muted);font-size:11px;line-height:1.6;margin-top:8px}
-.rev-list{margin-top:18px;display:grid;gap:10px}
-.rev-item{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.rev-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-.rev-name{font-weight:800;font-size:13px}
-.rev-date{color:var(--muted);font-size:10px}
-.rev-text{color:#cdd5ee;font-size:13px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-wrap}
-.rev-empty{color:var(--muted);font-size:13px;text-align:center;padding:14px}
-
-/* ---------- avtorji (levi kot) ---------- */
-.credit{position:fixed;left:12px;bottom:12px;z-index:10;padding:10px 14px;border-radius:14px;background:#0a0f1ecc;border:1px solid var(--line);backdrop-filter:blur(10px);font-size:11px;line-height:1.7;color:var(--muted);pointer-events:none}
-.credit b{color:var(--text)}
-
-@media(max-width:700px){body{padding:14px 14px 90px}.cards,.stats{grid-template-columns:repeat(2,1fr)}.hero h1{letter-spacing:-2px}}
-@media(max-width:390px){.badge{display:none}.credit{font-size:10px;padding:8px 10px}}
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+:root{--ink:#574438;--cream:#fff8e9;--pink:#f39bb4;--gold:#e8bd63;--green:#a9d69b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:#b8dba9;user-select:none}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;z-index:3;display:flex;gap:9px;align-items:center}
+#top{top:14px;left:14px;right:14px;justify-content:space-between;pointer-events:none}
+#top>*{pointer-events:auto}
+.chip,.round{border:2px solid #fff9e9;background:#fff8e9eF;box-shadow:0 4px 0 #b88e6470;border-radius:22px;padding:9px 15px;font-weight:700;color:var(--ink);backdrop-filter:blur(8px)}
+#wallet{font-size:17px}#clock{font-size:14px}
+.round{width:46px;height:46px;padding:0;font-size:20px;cursor:pointer}
+#actions{right:14px;bottom:15px;display:flex;flex-direction:column}
+#bark{width:62px;height:62px;font-size:27px}
+#shopHint{position:fixed;z-index:4;bottom:22px;left:50%;transform:translateX(-50%);border:0;border-radius:20px;padding:12px 20px;background:#f39bb4;color:white;font:700 15px Fredoka;box-shadow:0 5px 0 #cf7892;display:none;cursor:pointer;white-space:nowrap}
+#help{position:fixed;z-index:2;bottom:17px;left:15px;font-size:12px;color:#fff;text-shadow:0 1px 4px #38543b;background:#355d3b55;padding:7px 10px;border-radius:12px}
+.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(145deg,#b9e4ed,#f8e6d7 55%,#c2dfad)}
+#menu{overflow:auto}
+.hero{width:min(760px,100%);text-align:center;padding:clamp(20px,4vw,42px);border:4px solid #fff9e9;border-radius:34px;background:#fff8e9e8;box-shadow:0 16px 45px #604d3326}
+h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:0;color:#8b6146;text-shadow:0 4px #f4d8b8}
+.subtitle{margin:12px 0 22px;color:#987b64;font-weight:600}
+.dogChoices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.dogChoice{border:3px solid #ecd5b8;border-radius:20px;background:#fffdf6;padding:8px 12px;cursor:pointer;font:600 14px Fredoka;color:var(--ink);min-width:105px}
+.dogChoice.selected{border-color:var(--pink);background:#fff0f4;box-shadow:0 0 0 3px #f7cada}
+.dogChoice canvas{display:block;width:75px;height:65px;margin:auto}
+.nameLine{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px 0}
+input{font:600 16px Fredoka;border:2px solid #e8cfad;border-radius:18px;padding:10px 14px;background:#fffdf7;color:var(--ink);width:170px;outline:none}
+.primary{border:0;border-radius:18px;padding:13px 28px;background:#f39bb4;color:white;font:700 19px Fredoka;box-shadow:0 5px 0 #cf7892;cursor:pointer}
+.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #cf7892}
+#shopOverlay{display:none;background:#273c3377;backdrop-filter:blur(7px)}
+.shopPanel{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff8e9;border:4px solid #fff;border-radius:28px;padding:18px;box-shadow:0 20px 60px #1e2b2240}
+.shopHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.shopHead h2{margin:0;font-size:26px}.close{border:0;border-radius:50%;width:40px;height:40px;background:#f8e6d7;font-size:20px;cursor:pointer}
+.shopIntro{color:#947c68;margin:6px 0 14px}
+.shopBody{display:grid;grid-template-columns:190px 1fr;gap:15px}
+.preview{border-radius:22px;background:radial-gradient(circle at 50% 35%,#fff,#dcefd3);border:2px solid #e7d5b9;display:grid;place-items:center;min-height:220px}
+.preview canvas{width:180px;height:180px}
+.shopTools{min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:0;border-radius:14px;padding:8px 12px;background:#f3e7d4;color:#795f4d;font:600 13px Fredoka;cursor:pointer}
+.tab.active{background:#f39bb4;color:white}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.item{border:2px solid #ead9bf;background:#fffdf7;border-radius:16px;padding:10px 7px;display:flex;gap:5px;flex-direction:column;align-items:center;color:var(--ink);font:600 13px Fredoka;cursor:pointer}
+.item .emoji{font-size:28px}.item small{color:#b17b42;font-size:12px}
+.item.equipped{border-color:#86c58d;background:#eff9ed}
+.shopFoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+#toast{position:fixed;z-index:20;top:76px;left:50%;transform:translateX(-50%);background:#fff8e9;border:2px solid white;border-radius:18px;padding:10px 17px;font-weight:700;box-shadow:0 5px 18px #3a392333;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+@media(max-width:560px){#help{display:none}.shopBody{grid-template-columns:1fr}.preview{min-height:150px}.preview canvas{width:145px;height:145px}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:8px 11px}#clock{display:none}}
 </style>
 </head>
 <body>
-<div class="orb o1"></div><div class="orb o2"></div>
-
-<div class="credit">
-  👑 Creator: <b>Nal Križan</b><br>
-  🤝 Pomagal: <b>Claude</b> (Anthropic)
+<canvas id="world"></canvas>
+<div id="top" class="hud">
+  <div class="chip" id="wallet">🪙 0</div>
+  <div class="chip" id="clock">☀️ 08:00 · Sončna vas</div>
+  <button class="round" id="music" title="Glasba">🎵</button>
 </div>
+<div id="help">WASD / puščice · klikni za premik · E: trgovina · preslednica: hov! · pozdravi živali</div>
+<div id="actions" class="hud"><button class="round" id="bark" title="Zalajaj">🐾</button></div>
+<button id="shopHint">🛍️ Odpri trgovino</button>
+<div id="toast"></div>
 
-<div class="app">
-
-<header>
-  <div class="logo"><div class="logo-icon">∑</div><h2>MATH<span>X</span></h2></div>
-  <div class="hdr">
-    <button class="iconbtn" id="soundBtn" onclick="toggleSound()">🔊</button>
-    <div class="badge">ULTIMATE</div>
-  </div>
-</header>
-
-<section id="home" class="screen active">
-  <div class="hero">
-    <div class="tag">⚡ TRAIN YOUR BRAIN</div>
-    <h1>MASTER YOUR<br><span class="grad">MATH SKILLS.</span></h1>
-    <p>Izberi vrsto računanja.<br>Premagaj svoj rekord in postani MathX prvak!</p>
-  </div>
-
-  <div class="section-title">01 / OSNOVNO RAČUNANJE</div>
-  <div class="cards" id="basicCards"></div>
-  <div class="hint" id="basicHint">➕➖ Števila so do 200, rezultat pa je lahko tudi negativen. Odgovor lahko vpišeš z minusom (npr. −45).</div>
-
-  <div class="section-title">02 / RACIONALNA ŠTEVILA (ℚ)</div>
-  <div class="cards" id="ratCards"></div>
-  <div class="hint" id="ratHint">ℚ Računi z ulomki, decimalkami in negativnimi števili. Odgovor lahko vpišeš kot ulomek (3/4) ali kot decimalko (0,75).</div>
-
-  <div class="best-box"><span>🏆 NAJBOLJŠI REZULTAT ZA TO IZBIRO</span><strong id="homeBest">0</strong></div>
-  <button class="primary" onclick="startGame()">ZAČNI IGRATI →</button>
-
-  <div class="reviews" id="reviewsSection">
-    <div class="section-title">03 / OCENE IN MNENJA</div>
-    <div class="rev-summary">
-      <div class="rev-avg" id="revAvg">–</div>
-      <div>
-        <div class="stars-static" id="revAvgStars">☆☆☆☆☆</div>
-        <div class="rev-count" id="revCount">NALAGAM…</div>
-      </div>
-    </div>
-
-    <div class="rev-form">
-      <h3>⭐ Kako ti je bila všeč stran?</h3>
-      <div class="star-picker" id="starPicker"></div>
-      <input id="revName" type="text" maxlength="24" placeholder="Tvoje ime (neobvezno)">
-      <textarea id="revText" maxlength="300" placeholder="Napiši svoje mnenje (neobvezno)…"></textarea>
-      <button class="primary" style="margin-top:4px" id="revSubmit" onclick="submitReview()">POŠLJI OCENO</button>
-      <div class="rev-msg" id="revMsg"></div>
-      <div class="rev-note" id="revNote"></div>
-    </div>
-
-    <div class="rev-list" id="revList"></div>
-  </div>
+<section class="overlay" id="menu">
+ <div class="hero">
+  <h1>🐾 Kuža Bill</h1>
+  <p class="subtitle">A tiny cozy world for your quiet evenings.</p>
+  <div class="dogChoices" id="dogChoices"></div>
+  <div class="nameLine"><label for="dogName">Ime tvojega kužka</label><input id="dogName" maxlength="14" value="Bill"></div>
+  <button class="primary" id="start">Vstopi v vasico ✨</button>
+  <p style="font-size:12px;color:#a38b75;margin:18px 0 0">Tvoj napredek se samodejno shrani v tej napravi.</p>
+ </div>
 </section>
 
-<section id="game" class="screen">
-  <div class="game-top">
-    <button class="secondary" onclick="backToMenu()">← MENI</button>
-    <div class="game-label" id="modeName"></div>
-    <button class="secondary" onclick="pauseGame()">Ⅱ PAUZA</button>
+<section class="overlay" id="shopOverlay">
+ <div class="shopPanel">
+  <div class="shopHead"><h2>🛍️ Cozy trgovinica</h2><button class="close" id="closeShop">✕</button></div>
+  <p class="shopIntro">Najdi svoj najljubši videz. Vse stvari lahko kadarkoli zamenjaš.</p>
+  <div class="shopBody">
+   <div class="preview"><canvas id="preview" width="220" height="220"></canvas></div>
+   <div class="shopTools">
+    <div class="tabs" id="tabs"></div>
+    <div class="items" id="items"></div>
+   </div>
   </div>
-  <div class="stats">
-    <div class="stat"><small>⭐ TOČKE</small><strong class="points" id="score">0</strong></div>
-    <div class="stat"><small>⏱️ ČAS</small><strong class="timer" id="time">90</strong></div>
-    <div class="stat"><small>🔥 STREAK</small><strong class="streak" id="streak">0</strong></div>
-    <div class="stat"><small>❤️ ŽIVLJENJA</small><strong class="lives" id="lives">❤️❤️❤️</strong></div>
-  </div>
-  <div class="bar"><div id="timerProgress"></div></div>
-
-  <div class="question-box" id="questionBox">
-    <div class="question-label" id="questionLabel"></div>
-    <div class="question" id="question"></div>
-  </div>
-
-  <div class="answer-area">
-    <form id="answerForm">
-      <input id="answer" type="text" autocomplete="off" placeholder="Vpiši odgovor...">
-      <div class="pad extra" id="padExtra">
-        <button type="button" id="kMinus" onclick="pad('-')">−</button>
-        <button type="button" id="kComma" onclick="pad(',')">,</button>
-        <button type="button" id="kSlash" onclick="pad('/')">/</button>
-      </div>
-      <div class="pad">
-        <button type="button" onclick="pad('1')">1</button><button type="button" onclick="pad('2')">2</button><button type="button" onclick="pad('3')">3</button>
-        <button type="button" onclick="pad('4')">4</button><button type="button" onclick="pad('5')">5</button><button type="button" onclick="pad('6')">6</button>
-        <button type="button" onclick="pad('7')">7</button><button type="button" onclick="pad('8')">8</button><button type="button" onclick="pad('9')">9</button>
-        <button type="button" class="del" onclick="padDel()">⌫</button>
-        <button type="button" onclick="pad('0')">0</button>
-        <button type="submit" class="ok" id="checkBtn">✓</button>
-      </div>
-    </form>
-    <div class="feedback" id="feedback"></div>
-  </div>
+  <div class="shopFoot"><strong id="shopCoins">🪙 0 kovancev</strong><span style="font-size:12px;color:#987e68">Namig: kovanci se skrivajo po poteh in travnikih.</span></div>
+ </div>
 </section>
-
-<section id="pause" class="screen">
-  <div class="pause-box">
-    <div class="big-icon">⏸️</div>
-    <h1>PAVZA</h1>
-    <p>Igra je začasno ustavljena.<br>Ko boš pripravljen, nadaljuj.</p>
-    <button class="primary" onclick="resumeGame()">▶ NADALJUJ</button>
-    <button class="secondary" style="margin-top:12px;width:100%" onclick="backToMenu()">KONČAJ IGRO</button>
-  </div>
-</section>
-
-<section id="end" class="screen">
-  <div class="end-box">
-    <div class="big-icon" id="endIcon">🏆</div>
-    <h1 id="endTitle">GAME OVER</h1>
-    <p id="endDescription"></p>
-    <div class="result-number" id="finalScore">0</div>
-    <p>SKUPNE TOČKE</p>
-    <div class="new-record" id="recordMessage"></div>
-    <div class="result-stats">
-      <div class="result-stat"><strong id="correctCount">0</strong><small>PRAVILNI</small></div>
-      <div class="result-stat"><strong id="wrongCount">0</strong><small>NAPAČNI</small></div>
-      <div class="result-stat"><strong id="bestStreak">0</strong><small>NAJ STREAK</small></div>
-    </div>
-    <button class="primary" onclick="startGame()">🔄 IGRAJ ZNOVA</button>
-    <button class="secondary" style="margin-top:12px;width:100%" onclick="goReview()">⭐ OCENI STRAN</button>
-    <button class="secondary" style="margin-top:12px;width:100%" onclick="backToMenu()">GLAVNI MENI</button>
-  </div>
-</section>
-
-</div>
 
 <script>
-/* =====================================================================
-   NASTAVITEV SKUPNIH OCEN (da jih vidijo vsi, tudi na telefonih)
-   Vpiši URL svoje Firebase Realtime Database, npr.:
-   "https://mathx-12345-default-rtdb.europe-west1.firebasedatabase.app"
-   Če je prazno, se ocene shranjujejo samo v tej napravi (localStorage).
-   ===================================================================== */
-const REVIEWS_URL = "";
-
-let selectedMode="add";
-let score=0,lives=3,streak=0,bestStreak=0,correctCount=0,wrongCount=0;
-let timeLeft=90,totalTime=90;
-let currentQuestion=null,gameInterval=null,feedbackTimeout=null;
-let locked=false,paused=false,soundEnabled=true;
-
-const modeInfo={
-  add:{icon:"+",title:"Seštevanje",sub:"Računanje plus",n:"+ SEŠTEVANJE",c:["#5b8cff","#b06cff"]},
-  subtract:{icon:"−",title:"Odštevanje",sub:"Računanje minus",n:"− ODŠTEVANJE",c:["#b06cff","#ff6cc8"]},
-  multiply:{icon:"×",title:"Množenje",sub:"Računanje krat",n:"× MNOŽENJE",c:["#3ef0a5","#35b8ff"]},
-  divide:{icon:"÷",title:"Deljenje",sub:"Računanje deljeno",n:"÷ DELJENJE",c:["#ffa860","#ff5c7a"]},
-  r_add:{icon:"ℚ+",title:"Seštevanje",sub:"ulomki, decimalke",n:"ℚ SEŠTEVANJE",c:["#35d6ff","#5b8cff"]},
-  r_subtract:{icon:"ℚ−",title:"Odštevanje",sub:"ulomki, decimalke",n:"ℚ ODŠTEVANJE",c:["#ff6cc8","#b06cff"]},
-  r_multiply:{icon:"ℚ×",title:"Množenje",sub:"ulomki, decimalke",n:"ℚ MNOŽENJE",c:["#a8f03e","#3ef0a5"]},
-  r_divide:{icon:"ℚ÷",title:"Deljenje",sub:"ulomki, decimalke",n:"ℚ DELJENJE",c:["#ffd23e","#ffa860"]}
-};
-
-// max = največje število pri + in − (do 200)
-// ma, mb = največji števili pri × in ÷ (do 20)
-const LEVEL={max:200,ma:20,mb:20,time:90};
-
-function $(id){return document.getElementById(id)}
-function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a}
-function isRat(){return selectedMode.indexOf("r_")===0}
-function baseOp(){return selectedMode.replace("r_","")}
-
-// ---------- ozadje ----------
-for(let i=0;i<22;i++){
-  const d=document.createElement("div"),s=ri(2,5);
-  d.className="dot";
-  d.style.cssText="left:"+ri(0,100)+"%;width:"+s+"px;height:"+s+"px;animation-duration:"+ri(12,28)+"s;animation-delay:-"+ri(0,25)+"s";
-  document.body.appendChild(d);
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('world'),ctx=canvas.getContext('2d');
+const W=2400,H=1100,TAU=Math.PI*2;
+const dogs=[
+ {name:'Karamel',body:'#dca66e',muzzle:'#f6dfbd',ear:'#b87949',kind:0},
+ {name:'Snežinka',body:'#fffaf0',muzzle:'#fff',ear:'#e6d8ca',kind:1},
+ {name:'Oreo',body:'#fffaf0',muzzle:'#fff',ear:'#282735',kind:2},
+ {name:'Medo',body:'#93613e',muzzle:'#d9b48c',ear:'#69452f',kind:0}
+];
+const catalog=[
+ {id:'beanie',name:'Pletena kapa',emoji:'🧶',price:18,cat:'Kape',slot:'head',color:'#f18eaa'},
+ {id:'flower',name:'Cvetlični venec',emoji:'🌸',price:26,cat:'Kape',slot:'head',color:'#f4a8c0'},
+ {id:'tophat',name:'Cilinder',emoji:'🎩',price:42,cat:'Kape',slot:'head',color:'#393348'},
+ {id:'wizard',name:'Čarobni klobuk',emoji:'🧙',price:65,cat:'Kape',slot:'head',color:'#7661bb'},
+ {id:'sunglasses',name:'Sončna očala',emoji:'😎',price:32,cat:'Očala',slot:'face'},
+ {id:'roundglasses',name:'Okrogla očala',emoji:'🤓',price:24,cat:'Očala',slot:'face'},
+ {id:'heartglasses',name:'Srčkasta očala',emoji:'💗',price:38,cat:'Očala',slot:'face'},
+ {id:'redcollar',name:'Rdeča ovratnica',emoji:'🔴',price:20,cat:'Ovratnice',slot:'neck',color:'#e85d70'},
+ {id:'bluecollar',name:'Modra ovratnica',emoji:'🔵',price:20,cat:'Ovratnice',slot:'neck',color:'#68a9d8'},
+ {id:'flowercollar',name:'Cvetlična ovratnica',emoji:'🌼',price:35,cat:'Ovratnice',slot:'neck',color:'#e9a6bf'},
+ {id:'scarf',name:'Mehak šal',emoji:'🧣',price:28,cat:'Ovratnice',slot:'neck',color:'#df6d70'},
+ {id:'bow',name:'Metuljček',emoji:'🎀',price:22,cat:'Ovratnice',slot:'neck',color:'#f18eaa'}
+];
+const defaults={name:'Bill',dog:0,coins:0,owned:[],equipped:{head:null,face:null,neck:null},x:300,y:540};
+let saveData={...defaults};
+try{const old=JSON.parse(localStorage.getItem('kuzabill_cozy_v2')||localStorage.getItem('kuzabill')||'null');if(old&&typeof old==='object')saveData={...defaults,...old,equipped:{...defaults.equipped,...(old.equipped||old.eq||{})}};}catch(e){}
+saveData.coins=Math.max(0,Number(saveData.coins)||0);saveData.owned=Array.isArray(saveData.owned)?saveData.owned:[];
+function save(){try{localStorage.setItem('kuzabill_cozy_v2',JSON.stringify(saveData));}catch(e){toast('Shranjevanje ni na voljo v tem načinu brskalnika.');}}
+let selectedDog=Number(saveData.dog)||0,playing=false,shopOpen=false,tab='Kape',musicOn=true;
+let vw=innerWidth,vh=innerHeight,dpr=1,camera={x:0,y:0},time=8.1,elapsed=0,last=0;
+const dog={x:Math.min(W-50,Math.max(50,saveData.x||300)),y:Math.min(H-50,Math.max(50,saveData.y||540)),dir:1,moving:false,bark:0};
+const keys={},particles=[],flowers=[],trees=[],coins=[],fireflies=[],critters=[],butterflies=[],decor=[];
+let target=null,nearShop=false,toastTimer=0,audio=null,oscGain=null,musicLoop=null,musicStep=0;
+const shopBuilding={x:1110,y:355,w:190,h:150};
+const obstacles=[{x:shopBuilding.x,y:shopBuilding.y+38,w:shopBuilding.w,h:shopBuilding.h-25},
+ {x:400,y:140,w:150,h:115},{x:1770,y:160,w:170,h:130},{x:1810,y:720,w:150,h:115}];
+const pond={x:690,y:760,r:108};
+function resize(){dpr=Math.min(2,devicePixelRatio||1);vw=innerWidth;vh=innerHeight;canvas.width=vw*dpr;canvas.height=vh*dpr;canvas.style.width=vw+'px';canvas.style.height=vh+'px';}
+addEventListener('resize',resize);resize();
+function rand(a,b){return a+Math.random()*(b-a)}
+function collides(x,y,r=12){if(x<r||y<r||x>W-r||y>H-r)return true;if(Math.hypot(x-pond.x,y-pond.y)<pond.r+r)return true;return obstacles.some(o=>x+r>o.x&&x-r<o.x+o.w&&y+r>o.y&&y-r<o.y+o.h);}
+function freeSpot(){for(let i=0;i<100;i++){let x=rand(45,W-45),y=rand(55,H-55);if(!collides(x,y,18)&&Math.hypot(x-shopBuilding.x-90,y-shopBuilding.y-90)>140)return{x,y};}return{x:rand(100,W-100),y:rand(100,H-100)};}
+for(let i=0;i<520;i++){let p=freeSpot();flowers.push({...p,c:['#ffb2c7','#fff5d5','#d8b9ff','#f4a66e'][i%4],s:rand(1.5,3.3)});}
+for(let i=0;i<42;i++){let p=freeSpot();if(Math.hypot(p.x-pond.x,p.y-pond.y)>150)trees.push({...p,r:rand(22,31),tone:i%3});}
+for(let i=0;i<34;i++){let p=freeSpot();coins.push({...p,active:true,phase:rand(0,6),respawn:0});}
+for(let i=0;i<45;i++){let p=freeSpot();fireflies.push({...p,phase:rand(0,6),speed:rand(8,20)});}
+for(let i=0;i<9;i++){let p=freeSpot();critters.push({...p,ox:p.x,oy:p.y,dir:rand(0,6),speed:rand(10,22),wait:rand(0,3),kind:i%3});}
+for(let i=0;i<22;i++){let p=freeSpot();butterflies.push({...p,phase:rand(0,6),speed:rand(10,25),color:['#ff9fbd','#ffe18b','#bda8ff'][i%3]});}
+for(let i=0;i<14;i++){let p=freeSpot();decor.push({...p,kind:i%4});}
+let weather='clear',weatherTimer=95,raindrops=[];
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100);}
+function drawDog(c,x,y,scale=1,dir=1,anim=0,preview=false){
+ const A=dogs[selectedDog];c.save();c.translate(x,y);c.scale(scale*dir,scale);
+ const bob=Math.sin(anim*10)*(preview?1.5:dog.moving?2.2:0.8);
+ c.fillStyle='#473d3526';c.beginPath();c.ellipse(0,5,28,8,0,0,TAU);c.fill();
+ c.translate(0,bob);
+ // tail
+ c.strokeStyle=A.ear;c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(-22,-25);c.quadraticCurveTo(-40,-39+Math.sin(anim*8)*4,-38,-24);c.stroke();
+ // legs
+ for(let i=0;i<4;i++){let xx=-16+(i%2)*27,off=(dog.moving||preview)?Math.sin(anim*12+i*Math.PI)*3:0;c.fillStyle=A.body;c.beginPath();c.roundRect(xx-4,-12+off,9,17,4);c.fill();}
+ // body and head
+ c.fillStyle=A.body;c.beginPath();c.ellipse(0,-25,27,17,0,0,TAU);c.fill();
+ c.fillStyle=A.muzzle;c.beginPath();c.ellipse(4,-17,16,8,0,0,TAU);c.fill();
+ c.save();c.translate(17,-43);
+ c.fillStyle=A.ear;c.beginPath();if(A.kind===1){c.moveTo(-9,-5);c.lineTo(-14,-24);c.lineTo(-1,-12);c.fill();}else{c.ellipse(-10,1,7,12,-.25,0,TAU);c.fill();}
+ c.fillStyle=A.body;c.beginPath();c.arc(0,0,15,0,TAU);c.fill();
+ if(selectedDog===2){c.fillStyle='#292735';c.beginPath();c.ellipse(5,-6,8,8,0,0,TAU);c.fill();}
+ c.fillStyle=A.muzzle;c.beginPath();c.ellipse(9,6,9,7,0,0,TAU);c.fill();
+ c.fillStyle='#382a28';c.beginPath();c.arc(17,3,3,0,TAU);c.fill();
+ c.fillStyle='#30272a';c.beginPath();c.arc(5,-4,2.4,0,TAU);c.fill();c.fillStyle='white';c.beginPath();c.arc(5.7,-4.8,.8,0,TAU);c.fill();
+ c.strokeStyle='#79594a';c.lineWidth=1.5;c.beginPath();c.arc(11,7,4,.2,1.3);c.stroke();
+ const eq=saveData.equipped;
+ if(eq.face){c.strokeStyle=eq.face==='sunglasses'?'#25252a':'#765747';c.lineWidth=2.4;c.beginPath();c.arc(2,-3,5,0,TAU);c.arc(12,-3,5,0,TAU);c.moveTo(7,-3);c.lineTo(7,-3);c.stroke();if(eq.face==='sunglasses'){c.fillStyle='#30323c';c.fillRect(-3,-8,10,9);c.fillRect(7,-8,10,9);}}
+ if(eq.head){c.save();c.translate(0,-12);const id=eq.head;if(id==='beanie'){c.fillStyle='#f18eaa';c.beginPath();c.arc(0,0,13,Math.PI,TAU);c.fill();c.fillRect(-13,-1,26,4);c.beginPath();c.arc(0,-14,3,0,TAU);c.fill();}else if(id==='flower'){for(let i=0;i<6;i++){let a=Math.PI+i*.63;c.fillStyle=['#ff9fbd','#fff','#ffd66b'][i%3];c.beginPath();c.arc(Math.cos(a)*12,Math.sin(a)*8,3.5,0,TAU);c.fill();}}else if(id==='tophat'){c.fillStyle='#393348';c.fillRect(-13,-7,26,4);c.fillRect(-8,-27,16,21);c.fillStyle='#f39bb4';c.fillRect(-8,-11,16,4);}else{c.fillStyle='#7661bb';c.beginPath();c.moveTo(-13,-6);c.lineTo(12,-6);c.lineTo(3,-34);c.closePath();c.fill();c.fillRect(-15,-7,30,4);c.fillStyle='#f7d36b';c.beginPath();c.arc(1,-17,2.5,0,TAU);c.fill();}c.restore();}
+ c.restore();
+ if(eq.neck){const item=catalog.find(i=>i.id===eq.neck);c.fillStyle=item?.color||'#e85d70';c.beginPath();c.roundRect(7,-34,19,6,3);c.fill();if(eq.neck==='scarf'){c.fillRect(19,-30,6,15);}else if(eq.neck==='bow'){c.fillStyle='#f18eaa';c.beginPath();c.moveTo(18,-30);c.lineTo(11,-35);c.lineTo(11,-25);c.fill();c.beginPath();c.moveTo(18,-30);c.lineTo(26,-35);c.lineTo(26,-25);c.fill();}else{c.fillStyle='#f9d56e';c.beginPath();c.arc(18,-26,3.5,0,TAU);c.fill();}}
+ c.restore();c.restore();
 }
-
-// ---------- rekordi ----------
-function bestKey(){return "mathx_best_"+selectedMode}
-function getBest(){try{return Number(localStorage.getItem(bestKey())||0)}catch(e){return 0}}
-function saveBest(v){try{localStorage.setItem(bestKey(),String(v))}catch(e){}}
-function updateBestDisplay(){$("homeBest").textContent=getBest()}
-
-// ---------- zvok ----------
-let audioContext=null;
-function playSound(type){
-  if(!soundEnabled)return;
-  try{
-    const A=window.AudioContext||window.webkitAudioContext;
-    if(!A)return;
-    if(!audioContext)audioContext=new A();
-    if(audioContext.state==="suspended")audioContext.resume();
-    const o=audioContext.createOscillator(),g=audioContext.createGain();
-    o.connect(g);g.connect(audioContext.destination);
-    const t=audioContext.currentTime;
-    if(type==="correct"){o.frequency.setValueAtTime(600,t);o.frequency.setValueAtTime(850,t+.1)}
-    else{o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(130,t+.15)}
-    g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);
-    o.start(t);o.stop(t+.26);
-  }catch(e){}
+function drawTree(t){ctx.fillStyle='#9a6a4b';ctx.fillRect(t.x-5,t.y-3,10,24);let colors=[['#6da878','#80bd83','#94c98f'],['#80ad86','#a0c68e','#b3d59b'],['#6c9e7a','#7eb78b','#91c89a']][t.tone];for(let i=0;i<3;i++){ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(t.x+(i-1)*13,t.y-18-(i===1?13:0),t.r*(i===1?1:.82),0,TAU);ctx.fill();}}
+function worldDraw(){
+ const night=(Math.cos((time/24)*TAU-Math.PI/2)+1)/2;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#9fd08f';ctx.fillRect(0,0,vw,vh);
+ const scale=Math.max(.78,Math.min(1.25,vh/700)),viewW=vw/scale,viewH=vh/scale;
+ camera.x+=(Math.max(0,Math.min(W-viewW,dog.x-viewW/2))-camera.x)*.09;
+ camera.y+=(Math.max(0,Math.min(H-viewH,dog.y-viewH/2))-camera.y)*.09;
+ ctx.scale(scale,scale);ctx.translate(-camera.x,-camera.y);
+ const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#b9dda5');grad.addColorStop(1,'#a4d18e');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ // winding paths
+ ctx.strokeStyle='#e7d5b2';ctx.lineWidth=100;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-30,565);ctx.bezierCurveTo(450,480,750,640,1130,540);ctx.bezierCurveTo(1540,420,1900,600,2440,485);ctx.stroke();
+ ctx.strokeStyle='#f5e9d1';ctx.lineWidth=86;ctx.stroke();
+ // flowers
+ for(const f of flowers){ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.s,0,TAU);ctx.fill();ctx.fillStyle='#f7d66e';ctx.beginPath();ctx.arc(f.x,f.y,1.2,0,TAU);ctx.fill();}
+ // pond
+ ctx.fillStyle='#d5c49e';ctx.beginPath();ctx.arc(pond.x,pond.y,pond.r+9,0,TAU);ctx.fill();ctx.fillStyle='#78c5d8';ctx.beginPath();ctx.arc(pond.x,pond.y,pond.r,0,TAU);ctx.fill();ctx.fillStyle='#b4e5e8';ctx.beginPath();ctx.ellipse(pond.x-28,pond.y-35,40,13,-.3,0,TAU);ctx.fill();
+ for(let i=0;i<7;i++){let a=i*.9;ctx.fillStyle='#65a878';ctx.beginPath();ctx.arc(pond.x+Math.cos(a)*85,pond.y+Math.sin(a)*85,9,0,TAU);ctx.fill();}
+ // buildings
+ drawHouse(400,140,150,115,'#df8b79','#fff0d6');drawHouse(1770,160,170,130,'#a98ac8','#fff0e8');drawHouse(1810,720,150,115,'#75a9c5','#f2f0db');
+ drawHouse(shopBuilding.x,shopBuilding.y,shopBuilding.w,shopBuilding.h,'#e99b9d','#fff0d9',true);
+ // trees and dog
+ trees.sort((a,b)=>a.y-b.y);for(const t of trees)drawTree(t);
+ for(const c of coins){if(!c.active)continue;let yy=c.y+Math.sin(elapsed*3+c.phase)*4;ctx.fillStyle='#d69b32';ctx.beginPath();ctx.ellipse(c.x,yy,7,9,0,0,TAU);ctx.fill();ctx.fillStyle='#ffe17b';ctx.beginPath();ctx.ellipse(c.x-2,yy-3,2,3,0,0,TAU);ctx.fill();}
+ drawDog(ctx,dog.x,dog.y,1.15,dog.dir,elapsed);
+ // name
+ ctx.font='700 14px Fredoka';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.strokeStyle='#745b4c';ctx.lineWidth=3;ctx.strokeText(saveData.name,dog.x,dog.y-76);ctx.fillText(saveData.name,dog.x,dog.y-76);
+ // fireflies at night
+ if(night>.25){for(const f of fireflies){let alpha=night*(.4+.6*Math.sin(elapsed*2+f.phase));ctx.globalAlpha=alpha;ctx.fillStyle='#ffe9a1';ctx.beginPath();ctx.arc(f.x+Math.sin(elapsed+f.phase)*8,f.y+Math.cos(elapsed*.8+f.phase)*6,2.5,0,TAU);ctx.fill();ctx.globalAlpha=1;}}
+ for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.font='20px serif';ctx.fillText(p.text,p.x,p.y);ctx.globalAlpha=1;}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(night>.02){ctx.fillStyle=`rgba(26,35,75,${night*.48})`;ctx.fillRect(0,0,vw,vh);}
+ // warm cozy glow at night
+ if(weather==='rain'){ctx.strokeStyle='rgba(220,240,255,.48)';ctx.lineWidth=1;for(const r of raindrops){ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x-4,r.y+12);ctx.stroke();}}
+ if(night>.2){let glow=ctx.createRadialGradient(vw*.5,vh*.55,20,vw*.5,vh*.55,Math.max(vw,vh)*.7);glow.addColorStop(0,'rgba(255,195,120,0)');glow.addColorStop(1,`rgba(20,27,62,${night*.22})`);ctx.fillStyle=glow;ctx.fillRect(0,0,vw,vh);}
 }
-function toggleSound(){soundEnabled=!soundEnabled;$("soundBtn").textContent=soundEnabled?"🔊":"🔇"}
-
-// ---------- začetni zaslon ----------
-function buildHome(){
-  const row=ids=>ids.map(id=>{
-    const m=modeInfo[id];
-    return '<button class="card'+(id===selectedMode?' selected':'')+'" data-mode="'+id+'" style="--c:'+m.c[0]+'" onclick="selectMode(\''+id+'\')"><div class="card-icon">'+m.icon+'</div><h3>'+m.title+'</h3><p>'+m.sub+'</p></button>';
-  }).join("");
-  $("basicCards").innerHTML=row(["add","subtract","multiply","divide"]);
-  $("ratCards").innerHTML=row(["r_add","r_subtract","r_multiply","r_divide"]);
+function drawHouse(x,y,w,h,roof,wall,isShop=false){ctx.fillStyle='#00000018';ctx.beginPath();ctx.ellipse(x+w/2+8,y+h+8,w*.65,12,0,0,TAU);ctx.fill();ctx.fillStyle=wall;ctx.beginPath();ctx.roundRect(x,y+30,w,h-30,9);ctx.fill();ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-12,y+42);ctx.lineTo(x+w/2,y-14);ctx.lineTo(x+w+12,y+42);ctx.closePath();ctx.fill();ctx.fillStyle='#9b7153';ctx.beginPath();ctx.roundRect(x+w/2-13,y+h-38,26,38,5);ctx.fill();for(let i=0;i<2;i++){ctx.fillStyle='#b9e5ed';ctx.fillRect(x+20+i*(w-62),y+53,27,23);ctx.strokeStyle='white';ctx.lineWidth=2;ctx.strokeRect(x+20+i*(w-62),y+53,27,23);}if(isShop){ctx.fillStyle='#fff4d8';ctx.beginPath();ctx.roundRect(x+w/2-58,y+10,116,24,7);ctx.fill();ctx.fillStyle='#79553f';ctx.font='700 13px Fredoka';ctx.textAlign='center';ctx.fillText('✦ COZY SHOP ✦',x+w/2,y+27);}}
+function update(dt){
+ elapsed+=dt;time=(time+dt/85)%24; // full day/night cycle in about 34 minutes
+ let ix=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),iy=(keys.ArrowDown||keys.KeyS?1:0)-(keys.ArrowUp||keys.KeyW?1:0);
+ if(shopOpen){ix=iy=0;target=null;}
+ if(ix||iy)target=null;
+ if(!ix&&!iy&&target){let dx=target.x-dog.x,dy=target.y-dog.y,dist=Math.hypot(dx,dy);if(dist>7){ix=dx/dist;iy=dy/dist;}else target=null;}
+ const len=Math.hypot(ix,iy);dog.moving=len>0;
+ if(len){let ox=dog.x,oy=dog.y,speed=keys.ShiftLeft?205:145;dog.x+=ix/len*speed*dt;dog.y+=iy/len*speed*dt;if(collides(dog.x,dog.y)){dog.x=ox;dog.y=oy;}if(Math.abs(ix)>.1)dog.dir=ix>0?1:-1;}
+ dog.bark=Math.max(0,dog.bark-dt);
+ for(const a of critters){if(Math.hypot(a.x-dog.x,a.y-dog.y)<42&&Math.random()<dt*.55){particles.push({x:a.x,y:a.y-22,text:a.kind===1?'🐾':'💛',life:1});}}
+ for(const c of coins){if(!c.active){c.respawn-=dt;if(c.respawn<=0){Object.assign(c,freeSpot());c.active=true;}continue;}if(Math.hypot(c.x-dog.x,c.y-dog.y)<27){c.active=false;c.respawn=8;saveData.coins++;$('wallet').textContent='🪙 '+saveData.coins;particles.push({x:c.x,y:c.y,text:'+1',life:1});playTone(820,.09);save();}}
+ for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.y-=30*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
+ for(const a of critters){a.wait-=dt;if(a.wait<=0){a.dir+=rand(-1.5,1.5);a.wait=rand(1,4);}let nx=a.x+Math.cos(a.dir)*a.speed*dt,ny=a.y+Math.sin(a.dir)*a.speed*dt;if(!collides(nx,ny,13)){a.x=nx;a.y=ny;}else a.dir+=Math.PI*rand(.5,1.5);}
+ for(const b of butterflies){b.x+=Math.sin(elapsed*1.1+b.phase)*b.speed*dt;b.y+=Math.cos(elapsed*.9+b.phase)*b.speed*.55*dt;}
+ weatherTimer-=dt;if(weatherTimer<=0){weather=['clear','clear','rain','clear'][Math.floor(Math.random()*4)];weatherTimer=rand(75,150);if(weather==='rain')toast('🌧️ Začelo je rahlo deževati...');}
+ if(weather==='rain'){for(let i=0;i<5;i++)raindrops.push({x:rand(0,vw),y:rand(-20,vh),v:rand(280,420)});for(let i=raindrops.length-1;i>=0;i--){let r=raindrops[i];r.y+=r.v*dt;if(r.y>vh)raindrops.splice(i,1);}}
+ nearShop=Math.abs(dog.x-(shopBuilding.x+shopBuilding.w/2))<180&&Math.abs(dog.y-(shopBuilding.y+shopBuilding.h/2))<160;
+ $('shopHint').style.display=nearShop&&!shopOpen?'block':'none';
+ const hour=Math.floor(time),minute=Math.floor((time-hour)*60),isNight=hour<6||hour>=19;
+ $('clock').textContent=(isNight?'🌙':'☀️')+' '+String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0')+' · '+(weather==='rain'?'Dežuje':isNight?'Mirna noč':'Sončna vas');
+ if(Math.random()<dt*.8&&isNight){let p={x:dog.x+rand(-40,40),y:dog.y+rand(-35,35),text:'✨',life:1};particles.push(p);}
 }
-function selectMode(mode){
-  selectedMode=mode;
-  document.querySelectorAll(".card").forEach(c=>c.classList.toggle("selected",c.dataset.mode===mode));
-  const r=document.documentElement.style;
-  r.setProperty("--accent",modeInfo[mode].c[0]);
-  r.setProperty("--accent2",modeInfo[mode].c[1]);
-  $("ratHint").classList.toggle("show",isRat());
-  $("basicHint").classList.toggle("show",!isRat()&&(mode==="add"||mode==="subtract"));
-  updateBestDisplay();
+function loop(ts){requestAnimationFrame(loop);let dt=Math.min(.04,(ts-last)/1000||0);last=ts;if(playing){update(dt);worldDraw();if(shopOpen)drawPreview();}else{worldDraw();}}
+function drawPreview(){let c=$('preview').getContext('2d');c.clearRect(0,0,220,220);drawDog(c,110,170,3.2,1,elapsed,true);}
+function startAudio(){if(audio)return;try{audio=new(window.AudioContext||window.webkitAudioContext)();oscGain=audio.createGain();oscGain.gain.value=.8;oscGain.connect(audio.destination);musicLoop=setInterval(()=>{if(!musicOn||!audio)return;const scale=[261.63,329.63,392,440,392,329.63,293.66,349.23];const notes=[scale[musicStep%8],scale[(musicStep+2)%8]];notes.forEach((freq,i)=>{let o=audio.createOscillator(),g=audio.createGain();o.type=i?'sine':'triangle';o.frequency.value=freq/2;g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.linearRampToValueAtTime(i?.012:.018,audio.currentTime+.12);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+1.25);o.connect(g);g.connect(oscGain);o.start();o.stop(audio.currentTime+1.3);});musicStep++;},850);}catch(e){}}
+function playTone(freq,duration){if(!audio||!musicOn)return;try{let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration);}catch(e){}}
+function bark(){dog.bark=1;for(let i=0;i<3;i++)particles.push({x:dog.x+rand(-15,15),y:dog.y-55,text:'💗',life:1});playTone(260,.12);setTimeout(()=>playTone(190,.12),110);}
+function openShop(){if(!nearShop&&!shopOpen){toast('Pridi bližje trgovinici!');return;}shopOpen=true;target=null;$('shopOverlay').style.display='flex';renderShop();drawPreview();}
+function closeShop(){shopOpen=false;$('shopOverlay').style.display='none';}
+function renderShop(){
+ $('shopCoins').textContent='🪙 '+saveData.coins+' kovancev';
+ const cats=['Kape','Očala','Ovratnice'];$('tabs').innerHTML='';
+ cats.forEach(cat=>{let b=document.createElement('button');b.className='tab'+(tab===cat?' active':'');b.textContent=cat;b.onclick=()=>{tab=cat;renderShop();};$('tabs').appendChild(b);});
+ const list=$('items');list.innerHTML='';
+ catalog.filter(a=>a.cat===tab).forEach(item=>{
+  const owned=saveData.owned.includes(item.id),equipped=saveData.equipped[item.slot]===item.id;
+  let b=document.createElement('button');b.className='item'+(equipped?' equipped':'');
+  b.innerHTML=`<span class="emoji">${item.emoji}</span><strong>${item.name}</strong><small>${equipped?'✓ Oblečeno':owned?'Obleci':'🪙 '+item.price}</small>`;
+  b.onclick=()=>{if(equipped){saveData.equipped[item.slot]=null;}else if(owned){saveData.equipped[item.slot]=item.id;}else if(saveData.coins>=item.price){saveData.coins-=item.price;saveData.owned.push(item.id);saveData.equipped[item.slot]=item.id;playTone(660,.1);setTimeout(()=>playTone(880,.14),90);}else{toast('Zbiraj še nekaj kovancev 🪙');return;}save();renderShop();drawPreview();$('wallet').textContent='🪙 '+saveData.coins;};
+  list.appendChild(b);
+ });
 }
-function showScreen(id){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-  $(id).classList.add("active");
-}
-
-// ---------- ulomki (natančno s celimi števili) ----------
-function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a}
-function F(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;return{n:n/g,d:d/g}}
-function fop(op,a,b){
-  if(op==="add")return F(a.n*b.d+b.n*a.d,a.d*b.d);
-  if(op==="subtract")return F(a.n*b.d-b.n*a.d,a.d*b.d);
-  if(op==="multiply")return F(a.n*b.n,a.d*b.d);
-  return F(a.n*b.d,a.d*b.n);
-}
-const SYM={add:"+",subtract:"−",multiply:"×",divide:"÷"};
-
-function fmtInt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f").replace("-","−")}
-function fmtDec(f){
-  let k=0,p=1;
-  while(k<=6&&p%f.d!==0){k++;p*=10}
-  if(k>6)return (f.n/f.d).toFixed(4).replace(".",",");
-  const s=Math.abs(f.n)*(p/f.d);
-  return (f.n<0?"−":"")+Math.floor(s/p)+(k?","+String(s%p).padStart(k,"0"):"");
-}
-function fmtFrac(f){return f.d===1?String(f.n).replace("-","−"):(f.n<0?"−":"")+Math.abs(f.n)+"/"+f.d}
-function wrap(neg,s,second){return neg&&second?"("+s+")":s}
-function htmlFrac(o,second){
-  return wrap(o.n<0,(o.n<0?"−":"")+'<span class="frac"><i>'+Math.abs(o.n)+'</i><i>'+o.d+'</i></span>',second);
-}
-function build(a,op,b,ah,bh,ans,ansText){
-  return{html:ah+' <span class="op">'+SYM[op]+'</span> '+bh+' = ?',ans:ans,ansText:ansText};
-}
-
-// ---------- generatorji računov ----------
-function intQ(op){
-  const c=LEVEL;
-  let a,b;
-  if(op==="add"||op==="subtract"){
-    // števila do 200, rezultat je lahko negativen
-    a=ri(0,c.max);b=ri(0,c.max);
-    if(Math.random()<.45)a=-a;
-    if(Math.random()<.45)b=-b;
-  }
-  else if(op==="multiply"){a=ri(1,c.ma);b=ri(1,c.mb)}   // največ 20 × 20
-  else{b=ri(1,c.ma);a=b*ri(1,c.mb)}                      // delitelj in količnik do 20
-  const ans=fop(op,F(a),F(b));
-  return build(a,op,b,fmtInt(a),wrap(b<0,fmtInt(b),true),ans,fmtFrac(ans));
-}
-function decQ(op,t){
-  const k=t<=2?1:2,p=Math.pow(10,k);
-  const bound=(op==="add"||op==="subtract")?200:20;   // + − do 200, × ÷ do 20
-  const sg=x=>(t>=3&&Math.random()<.4)?-x:x;
-  let a=F(sg(ri(1,bound*p-1)),p),b,ans;
-  if(op==="add"||op==="subtract")b=F(sg(ri(1,bound*p-1)),p);
-  else if(op==="multiply")b=(t>=4&&Math.random()<.5)?F(sg(ri(11,39)),10):F(sg(ri(2,10)));
-  else{b=F(sg(ri(2,10)));const q=F(ri(1,20*p),p);a=fop("multiply",b,q)}
-  ans=op==="divide"?fop("divide",a,b):fop(op,a,b);
-  return build(a,op,b,fmtDec(a),wrap(b.n<0,fmtDec(b),true),ans,fmtDec(ans));
-}
-function fracQ(op,t){
-  const dm=[0,6,8,10,12,15][t],neg=true;
-  function one(dd){
-    const d=dd||ri(2,dm);let n=1,i=0;
-    do{n=ri(1,d-1);i++}while(gcd(n,d)!==1&&i<40);
-    if(gcd(n,d)!==1)n=1;
-    return{n:(neg&&Math.random()<.35)?-n:n,d:d};
-  }
-  const a=one(),b=(t===1&&(op==="add"||op==="subtract"))?one(a.d):one();
-  const ans=fop(op,F(a.n,a.d),F(b.n,b.d));
-  return build(a,op,b,htmlFrac(a),htmlFrac(b,true),ans,fmtFrac(ans));
-}
-function makeQuestion(){
-  const op=baseOp();
-  if(!isRat())return intQ(op);
-  const t=ri(2,4); // mešana težavnost
-  return Math.random()<.5?decQ(op,t):fracQ(op,t);
-}
-
-// ---------- vnos ----------
-function parseAns(s){
-  s=s.trim().replace(/−/g,"-").replace(/\s/g,"");
-  let m=s.match(/^(-?\d+)\/(-?\d+)$/);
-  if(m){const d=Number(m[2]);return d===0?null:F(Number(m[1]),d)}
-  m=s.match(/^(-?)(\d+)(?:[.,](\d+))?$/);
-  if(m){
-    const dec=m[3]||"";
-    if(dec.length>6)return null;
-    const n=Number(m[2]+dec);
-    return F(m[1]?-n:n,Math.pow(10,dec.length));
-  }
-  return null;
-}
-function pad(d){if(locked)return;const i=$("answer");if(i.value.length<16)i.value+=d}
-function padDel(){if(locked)return;const i=$("answer");i.value=i.value.slice(0,-1)}
-$("answer").addEventListener("input",e=>{e.target.value=e.target.value.replace(/[^0-9\-−,.\/]/g,"")});
-if(window.matchMedia&&matchMedia("(pointer:coarse)").matches)$("answer").setAttribute("inputmode","none");
-
-function setupPad(){
-  const rat=isRat(),op=baseOp(),minus=rat||op==="add"||op==="subtract";
-  $("kMinus").style.display=minus?"":"none";
-  $("kComma").style.display=rat?"":"none";
-  $("kSlash").style.display=rat?"":"none";
-  $("padExtra").style.display=minus?"":"none";
-  $("answer").placeholder=rat?"npr. 3/4 ali -0,75":(minus?"npr. -45":"Vpiši odgovor...");
-}
-
-// ---------- igra ----------
-function startTimer(){
-  clearInterval(gameInterval);
-  gameInterval=setInterval(()=>{
-    if(paused||locked)return;
-    timeLeft--;updateStats();updateProgress();
-    if(timeLeft<=0)endGame("time");
-  },1000);
-}
-function startGame(){
-  clearInterval(gameInterval);clearTimeout(feedbackTimeout);
-  score=0;lives=3;streak=0;bestStreak=0;correctCount=0;wrongCount=0;
-  totalTime=LEVEL.time;timeLeft=totalTime;
-  locked=false;paused=false;
-  $("modeName").textContent=modeInfo[selectedMode].n;
-  $("questionLabel").textContent="REŠI RAČUN";
-  setupPad();updateStats();updateProgress();
-  showScreen("game");
-  nextQuestion();startTimer();
-}
-function nextQuestion(){
-  if(lives<=0||timeLeft<=0)return;
-  currentQuestion=makeQuestion();
-  $("question").innerHTML=currentQuestion.html;
-  $("answer").value="";
-  $("feedback").textContent="";
-  $("checkBtn").disabled=false;
-  locked=false;
-  $("answer").focus();
-}
-function flash(cls){
-  const b=$("questionBox");
-  b.classList.remove("pop","shake");void b.offsetWidth;b.classList.add(cls);
-}
-$("answerForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  if(locked||paused||lives<=0||timeLeft<=0)return;
-  const fb=$("feedback"),u=parseAns($("answer").value);
-  if(!u){fb.textContent="Vpiši veljavno število";fb.className="feedback wrong";return}
-  locked=true;$("checkBtn").disabled=true;
-
-  if(u.n===currentQuestion.ans.n&&u.d===currentQuestion.ans.d){
-    correctCount++;streak++;bestStreak=Math.max(bestStreak,streak);score++;
-    fb.textContent="✓ PRAVILNO! +1 TOČKA";fb.className="feedback correct";
-    playSound("correct");flash("pop");
-    if(streak%5===0){score+=2;fb.textContent="🔥 "+streak+" ZAPORED! BONUS +2 TOČKI!"}
-  }else{
-    wrongCount++;lives--;streak=0;
-    fb.textContent="✕ NAPAČNO! PRAVILEN ODGOVOR: "+currentQuestion.ansText;
-    fb.className="feedback wrong";
-    playSound("wrong");flash("shake");
-  }
-  updateStats();
-  feedbackTimeout=setTimeout(()=>{if(lives<=0)endGame("lives");else nextQuestion()},1100);
-});
-
-function updateStats(){
-  $("score").textContent=score;
-  $("time").textContent=timeLeft;
-  $("streak").textContent=streak+" 🔥";
-  $("lives").textContent="❤️".repeat(lives)+"🖤".repeat(3-lives);
-}
-function updateProgress(){
-  const bar=$("timerProgress");
-  bar.style.width=Math.max(0,timeLeft/totalTime*100)+"%";
-  bar.style.background=timeLeft<=10?"linear-gradient(90deg,#ff526d,#ff9a76)":"linear-gradient(90deg,var(--accent),var(--accent2))";
-}
-function pauseGame(){
-  if(locked||timeLeft<=0||lives<=0)return;
-  paused=true;clearInterval(gameInterval);showScreen("pause");
-}
-function resumeGame(){
-  paused=false;showScreen("game");startTimer();$("answer").focus();
-}
-function endGame(reason){
-  clearInterval(gameInterval);clearTimeout(feedbackTimeout);
-  locked=true;paused=false;currentQuestion=null;
-  const isRecord=score>getBest();
-  if(isRecord)saveBest(score);
-  $("finalScore").textContent=score;
-  $("correctCount").textContent=correctCount;
-  $("wrongCount").textContent=wrongCount;
-  $("bestStreak").textContent=bestStreak;
-  $("recordMessage").textContent=isRecord?"🏆 NOV OSEBNI REKORD!":"";
-  if(reason==="time"){
-    $("endTitle").textContent="ČAS JE POTEKEL!";$("endIcon").textContent="⏰";
-    $("endDescription").textContent="Poglej svoj rezultat.";
-  }else{
-    $("endTitle").textContent="GAME OVER!";$("endIcon").textContent="💔";
-    $("endDescription").textContent="Izgubil si vsa življenja. Poskusi znova!";
-  }
-  updateBestDisplay();showScreen("end");
-}
-function backToMenu(){
-  clearInterval(gameInterval);clearTimeout(feedbackTimeout);
-  locked=true;paused=false;currentQuestion=null;
-  updateBestDisplay();showScreen("home");
-}
-function goReview(){
-  backToMenu();
-  setTimeout(()=>$("reviewsSection").scrollIntoView({behavior:"smooth"}),60);
-}
-
-/* =====================================================================
-   OCENE IN MNENJA
-   ===================================================================== */
-let pickedStars=0;
-const LS_REVIEWS="mathx_reviews",LS_LAST="mathx_last_review";
-
-function buildStarPicker(){
-  const box=$("starPicker");
-  box.innerHTML="";
-  for(let i=1;i<=5;i++){
-    const b=document.createElement("button");
-    b.type="button";b.textContent="★";b.setAttribute("aria-label",i+" od 5 zvezdic");
-    b.onclick=()=>{pickedStars=i;paintStars()};
-    box.appendChild(b);
-  }
-}
-function paintStars(){
-  [...$("starPicker").children].forEach((b,i)=>b.classList.toggle("on",i<pickedStars));
-}
-function starsText(n){n=Math.round(n);return "★".repeat(n)+"☆".repeat(5-n)}
-function remoteBase(){return REVIEWS_URL.replace(/\/+$/,"")}
-
-async function fetchReviews(){
-  if(REVIEWS_URL){
-    try{
-      const r=await fetch(remoteBase()+'/reviews.json?orderBy=%22%24key%22&limitToLast=50');
-      if(!r.ok)throw new Error("http "+r.status);
-      const o=await r.json();
-      return o?Object.values(o):[];
-    }catch(e){return null}
-  }
-  try{return JSON.parse(localStorage.getItem(LS_REVIEWS)||"[]")}catch(e){return []}
-}
-
-function renderReviews(list){
-  const box=$("revList");
-  box.innerHTML="";
-  if(list===null){
-    $("revAvg").textContent="–";$("revAvgStars").textContent="☆☆☆☆☆";
-    $("revCount").textContent="OCEN NI BILO MOGOČE NALOŽITI";
-    return;
-  }
-  list=list.filter(x=>x&&typeof x.stars==="number").sort((a,b)=>(b.ts||0)-(a.ts||0));
-  if(!list.length){
-    $("revAvg").textContent="–";$("revAvgStars").textContent="☆☆☆☆☆";
-    $("revCount").textContent="ŠE NI OCEN";
-    const e=document.createElement("div");e.className="rev-empty";e.textContent="Bodi prvi, ki oceni stran! ⭐";box.appendChild(e);
-    return;
-  }
-  const avg=list.reduce((s,x)=>s+x.stars,0)/list.length;
-  $("revAvg").textContent=avg.toFixed(1).replace(".",",");
-  $("revAvgStars").textContent=starsText(avg);
-  $("revCount").textContent=list.length+(list.length===1?" OCENA":" OCEN");
-  list.forEach(x=>{
-    const item=document.createElement("div");item.className="rev-item";
-    const head=document.createElement("div");head.className="rev-head";
-    const left=document.createElement("div");
-    const nm=document.createElement("div");nm.className="rev-name";nm.textContent=String(x.name||"Anonimno").slice(0,24);
-    const st=document.createElement("div");st.className="stars-static";st.style.fontSize="14px";st.textContent=starsText(x.stars);
-    left.appendChild(nm);left.appendChild(st);
-    const dt=document.createElement("div");dt.className="rev-date";
-    dt.textContent=x.ts?new Date(x.ts).toLocaleDateString("sl-SI"):"";
-    head.appendChild(left);head.appendChild(dt);
-    item.appendChild(head);
-    if(x.text){const t=document.createElement("div");t.className="rev-text";t.textContent=String(x.text).slice(0,300);item.appendChild(t)}
-    box.appendChild(item);
-  });
-}
-async function loadReviews(){renderReviews(await fetchReviews())}
-
-async function submitReview(){
-  const msg=$("revMsg");
-  if(pickedStars<1){msg.textContent="Najprej izberi število zvezdic ⭐";msg.className="rev-msg wrong";return}
-  let last=0;try{last=Number(localStorage.getItem(LS_LAST)||0)}catch(e){}
-  if(Date.now()-last<30000){msg.textContent="Počakaj nekaj sekund pred novo oceno.";msg.className="rev-msg wrong";return}
-  const rev={
-    stars:pickedStars,
-    name:($("revName").value.trim()||"Anonimno").slice(0,24),
-    text:$("revText").value.trim().slice(0,300),
-    ts:Date.now()
-  };
-  $("revSubmit").disabled=true;
-  try{
-    if(REVIEWS_URL){
-      const r=await fetch(remoteBase()+"/reviews.json",{method:"POST",body:JSON.stringify(rev)});
-      if(!r.ok)throw new Error("http "+r.status);
-    }else{
-      let arr=[];try{arr=JSON.parse(localStorage.getItem(LS_REVIEWS)||"[]")}catch(e){}
-      arr.push(rev);localStorage.setItem(LS_REVIEWS,JSON.stringify(arr));
-    }
-    try{localStorage.setItem(LS_LAST,String(Date.now()))}catch(e){}
-    msg.textContent="✓ Hvala za oceno!";msg.className="rev-msg correct";
-    $("revText").value="";pickedStars=0;paintStars();
-    await loadReviews();
-  }catch(e){
-    msg.textContent="✕ Ocene ni bilo mogoče poslati. Poskusi znova.";msg.className="rev-msg wrong";
-  }
-  $("revSubmit").disabled=false;
-}
-
-buildStarPicker();
-$("revNote").textContent=REVIEWS_URL?"":"ℹ️ Skupne ocene še niso vklopljene — trenutno so ocene vidne samo na tej napravi.";
-loadReviews();
-
-buildHome();
-selectMode("add");
+dogs.forEach((d,i)=>{let b=document.createElement('button');b.className='dogChoice'+(i===selectedDog?' selected':'');let cv=document.createElement('canvas');cv.width=150;cv.height=120;b.appendChild(cv);let label=document.createElement('span');label.textContent=d.name;b.appendChild(label);drawDog(cv.getContext('2d'),75,94,.95,1,1,true);b.onclick=()=>{selectedDog=i;saveData.dog=i;document.querySelectorAll('.dogChoice').forEach((el,j)=>el.classList.toggle('selected',j===i));save();};$('dogChoices').appendChild(b);});
+$('dogName').value=saveData.name||'Bill';
+$('start').onclick=()=>{saveData.name=$('dogName').value.trim().slice(0,14)||'Bill';saveData.dog=selectedDog;saveData.x=dog.x;saveData.y=dog.y;save();$('menu').style.display='none';playing=true;startAudio();toast('Dobrodošel v svojem cozy svetu, '+saveData.name+'! 🐾');};
+$('shopHint').onclick=openShop;$('closeShop').onclick=closeShop;
+$('bark').onclick=bark;$('music').onclick=()=>{musicOn=!musicOn;$('music').textContent=musicOn?'🎵':'🔇';toast(musicOn?'Glasba vključena':'Glasba izključena');};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!playing)return;if(e.code==='Space'&&!e.repeat&&!shopOpen)bark();if(e.code==='KeyE'&&!e.repeat)openShop();if(e.code==='Escape'&&shopOpen)closeShop();});
+addEventListener('keyup',e=>keys[e.code]=false);
+canvas.addEventListener('pointerdown',e=>{if(!playing||shopOpen)return;let scale=Math.max(.78,Math.min(1.25,vh/700));target={x:camera.x+e.clientX/scale,y:camera.y+e.clientY/scale};});
+addEventListener('beforeunload',()=>{saveData.x=dog.x;saveData.y=dog.y;save();});
+setInterval(()=>{if(playing){saveData.x=dog.x;saveData.y=dog.y;save();}},5000);
+$('wallet').textContent='🪙 '+saveData.coins;
+requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
